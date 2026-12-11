@@ -33,33 +33,57 @@ export const shapes = {
 export const collections = [
   {
     id: 'living-art',
-    name: 'Living Art',
-    description: 'For fish that look as though they’ve been painted by hand.',
+    en: { name: 'Living Art', description: 'For fish that look as though they’ve been painted by hand.' },
+    ru: { name: 'Живопись на плавниках', description: 'Рыбы, окраска которых напоминает работу художника.' },
     cover: '004',
   },
   {
     id: 'unconventional-bodies',
-    name: 'Unconventional Bodies',
-    description: 'The fish silhouette is open to interpretation.',
+    en: { name: 'Unconventional Bodies', description: 'The fish silhouette is open to interpretation.' },
+    ru: { name: 'Непривычные силуэты', description: 'Плавники, выросты и углы, меняющие знакомый силуэт рыбы.' },
     cover: '008',
   },
   {
     id: 'alien-life',
-    name: 'Alien Life',
-    description: 'Transparent bodies, strange senses and a little light in the dark.',
+    en: { name: 'Alien Life', description: 'Transparent bodies, strange senses and a little light in the dark.' },
+    ru: { name: 'Другая жизнь', description: 'Прозрачные тела, необычные органы чувств и блики света в темноте.' },
     cover: '016',
   },
   {
     id: 'giants',
-    name: 'Giants',
-    description: 'Six encounters that put our own size into perspective.',
+    en: { name: 'Giants', description: 'Six encounters that put our own size into perspective.' },
+    ru: { name: 'Гиганты', description: 'Шесть встреч, после которых иначе смотришь на собственный рост.' },
     cover: '019',
   },
   {
     id: 'beyond-the-ocean',
-    name: 'Beyond the Ocean',
-    description: 'An assortment from the rivers, streams and floodplains.',
+    en: { name: 'Beyond the Ocean', description: 'An assortment from the rivers, streams and floodplains.' },
+    ru: { name: 'За пределами океана', description: 'Рыбы рек, ручьёв и затопленных лесов.' },
     cover: '025',
+  },
+  {
+    id: 'hidden-in-plain-sight',
+    en: {
+      name: 'Hidden in Plain Sight',
+      description: 'Among stones, stems and sponges, survival begins with a convincing silhouette.',
+    },
+    ru: {
+      name: 'На виду и незаметны',
+      description: 'Среди камней, стеблей и губок выживает тот, чьи очертания сливаются с фоном.',
+    },
+    cover: '008',
+  },
+  {
+    id: 'underwater-wings',
+    en: {
+      name: 'Underwater Wings',
+      description: 'A closer look at broad fins used to glide, hunt and flash a warning.',
+    },
+    ru: {
+      name: 'Крылья под водой',
+      description: 'Широкие плавники для плавного скольжения, охоты и предупреждения об опасности.',
+    },
+    cover: '022',
   },
 ];
 

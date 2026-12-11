@@ -1,0 +1,70 @@
+031|Hydrolagus colliei|Spotted ratfish
+032|Chimaera monstrosa|Chimaera monstrosa
+033|Mitsukurina owstoni|Goblin shark
+034|Chlamydoselachus anguineus|Frilled shark
+035|Isistius brasiliensis|Cookiecutter shark
+036|Squatina squatina|Squatina squatina
+037|Hemiscyllium ocellatum|Epaulette shark
+038|Stegostoma tigrinum|Zebra shark
+039|Carcharodon carcharias|Great white shark
+040|Cetorhinus maximus|Basking shark
+041|Mobula birostris|Giant oceanic manta ray
+042|Taeniura lymma|Bluespotted ribbontail ray
+043|Leucoraja erinacea|Little skate
+044|Pristis pristis|Largetooth sawfish
+045|Potamotrygon motoro|Ocellate river stingray
+046|Eurypharynx pelecanoides|Pelican eel
+047|Chauliodus sloani|Sloane's viperfish
+048|Anoplogaster cornuta|Anoplogaster cornuta
+049|Stomias boa|Stomias boa
+050|Malacosteus niger|Malacosteus niger
+051|Argyropelecus aculeatus|Argyropelecus aculeatus
+052|Opisthoproctus soleatus|Opisthoproctus soleatus
+053|Bathypterois grallator|Tripod fish
+054|Idiacanthus atlanticus|Idiacanthus atlanticus
+055|Alepisaurus ferox|Longnose lancetfish
+056|Pseudoliparis swirei|Pseudoliparis swirei
+057|Psychrolutes marcidus|Psychrolutes marcidus
+058|Anarhichas lupus|Atlantic wolffish
+059|Cyclopterus lumpus|Lumpfish
+060|Chaenocephalus aceratus|Chaenocephalus aceratus
+061|Notothenia coriiceps|Notothenia coriiceps
+062|Eleginops maclovinus|Eleginops maclovinus
+063|Gasterosteus aculeatus|Three-spined stickleback
+064|Perca fluviatilis|European perch
+065|Salvelinus alpinus|Arctic char
+066|Oncorhynchus nerka|Sockeye salmon
+067|Thymallus thymallus|European grayling
+068|Lota lota|Burbot
+069|Acipenser ruthenus|Sterlet
+070|Polyodon spathula|American paddlefish
+071|Lepisosteus oculatus|Spotted gar
+072|Amia calva|Bowfin
+073|Polypterus senegalus|Senegal bichir
+074|Erpetoichthys calabaricus|Reedfish
+075|Neoceratodus forsteri|Australian lungfish
+076|Protopterus annectens|West African lungfish
+077|Electrophorus electricus|Electrophorus electricus
+078|Gymnarchus niloticus|Gymnarchus
+079|Anableps anableps|Anableps anableps
+080|Toxotes jaculatrix|Banded archerfish
+081|Chanda nama|Chanda nama
+082|Parambassis ranga|Parambassis ranga
+083|Danionella cerebrum|Danionella cerebrum
+084|Anguilla anguilla|European eel
+085|Carinotetraodon travancoricus|Dwarf pufferfish
+086|Melanotaenia boesemani|Boeseman's rainbowfish
+087|Aphyosemion australe|Aphyosemion australe
+088|Ictalurus punctatus|Channel catfish
+089|Periophthalmus barbarus|Atlantic mudskipper
+090|Hippocampus bargibanti|Hippocampus bargibanti
+091|Phyllopteryx taeniolatus|Common seadragon
+092|Solenostomus paradoxus|Ornate ghost pipefish
+093|Inimicus didactylus|Inimicus didactylus
+094|Synanceia verrucosa|Reef stonefish
+095|Choerodon fasciatus|Choerodon fasciatus
+096|Chrysiptera cyanea|Chrysiptera cyanea
+097|Halichoeres garnoti|Yellowhead wrasse
+098|Balistes vetula|Queen triggerfish
+099|Bothus mancus|Bothus mancus
+100|Exocoetus volitans|Tropical two-wing flyingfish

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { colours, habitats, collections, shapes } from '../design.js';
 import { normalise } from '../library.js';
+import { russian } from '../translations.js';
 
 const read = async (path) => readFile(new URL(`../${path}`, import.meta.url));
 const json = async (path) => JSON.parse((await read(path)).toString().replace(/^\uFEFF/, ''));
@@ -11,6 +12,7 @@ const manifest = await json('data/photos.json');
 const ids = new Set(fish.map((item) => item.id));
 const names = new Set(fish.map((item) => item.scientific));
 const files = new Set();
+const originals = new Set();
 const groups = new Set(collections.map((group) => group.id));
 const licences = /^(Public domain|CC0|CC BY(?:-SA)? [1-4]\.\d)$/i;
 const open = /creativecommons\.org\/(licenses\/by\/4\.0|publicdomain\/zero\/1\.0)/;
@@ -24,6 +26,17 @@ for (const item of fish) {
     item.name && item.scientific && item.headline && item.description && item.geography,
     `${id} has editorial content`,
   );
+  assert(/[А-Яа-яЁё]/.test(item.ru.name), `${id} has a Russian name`);
+  assert.deepEqual(Object.keys(item.ru), ['name', 'geography', 'headline', 'description', 'facts', 'depth']);
+  assert(
+    [item.ru.geography, item.ru.headline, item.ru.description, ...item.ru.facts]
+      .every((text) => /[А-Яа-яЁё]/.test(text)) &&
+      item.facts.length === item.ru.facts.length &&
+      Boolean(item.depth) === Boolean(item.ru.depth) &&
+      !item.depth?.includes('?'),
+    `${id} has a complete translation and a valid depth label`,
+  );
+  assert(Object.hasOwn(russian, item.size.measure), `${id} uses a translated size metric`);
   assert(
     item.taxonomy.family && item.taxonomy.genus && item.facts.length >= 2,
     `${id} has taxonomy and at least two facts`,
@@ -56,6 +69,8 @@ for (const item of fish) {
     manifest[id],
   );
   for (const image of item.images) {
+    assert(!originals.has(image.source), `${id} uses a distinct original image`);
+    originals.add(image.source);
     assert(
       image.author &&
         licences.test(image.license) &&
@@ -94,10 +109,29 @@ for (const item of fish) {
   }
 }
 for (const group of collections) {
+  for (const locale of ['ru', 'en']) {
+    assert(group[locale].name && group[locale].description, `${group.id} has ${locale} copy`);
+  }
   assert(
     fish.some((item) => item.id === group.cover && item.collections.includes(group.id)),
     `${group.id} has a cover from its own collection`,
   );
+}
+for (const label of [...habitats, ...Object.keys(shapes),
+  ...Object.keys(colours).map((colour) => colour[0].toUpperCase() + colour.slice(1))]) {
+  assert(russian[label], `${label} has a Russian filter label`);
+}
+const plan = (await read('data/expansion-plan.txt')).toString().trim().split('\n')
+  .map((row) => row.split('|'));
+assert.equal(new Set(plan.map(([id]) => id)).size, plan.length, 'Unique planned IDs');
+assert.equal(new Set(plan.map(([, scientific]) => scientific)).size, plan.length, 'Unique planned names');
+for (const [id, scientific, article] of plan) {
+  // An admitted candidate may be retained in the plan with its original number.
+  assert(/^\d{3,}$/.test(id) && Number(id) > 30);
+  const published = fish.find((item) => item.id === id);
+  assert(!published || [published.scientific, ...published.aliases].includes(scientific));
+  assert(!fish.some((item) => item.id !== id && [item.scientific, ...item.aliases].includes(scientific)));
+  assert(article);
 }
 const world = await json('data/world.json');
 assert(/^M[-\d., zM]+z$/.test(world), 'World map contains only SVG path coordinates');

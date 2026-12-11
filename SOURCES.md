@@ -1,4 +1,4 @@
-﻿# Источники и лицензии
+# Источники и лицензии
 
 ## Биологические данные
 
@@ -13,3 +13,5 @@
 - Для Barreleye и Kuhli Loach выбраны подписанные научные иллюстрации. Галерея Humpback Anglerfish содержит фото образца NOAA и научную иллюстрацию. [Barreleye](https://commons.wikimedia.org/wiki/File:Macropinna_microstoma_illustration.png) · [Kuhli Loach](https://commons.wikimedia.org/wiki/File:Pangio_kuhlii_Bleeker.jpg) · [Фото NOAA](https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii_by_NOAA.jpg)
 - Геометрия суши Natural Earth 1:110m опубликована в общественном достоянии. [`data/world-land.geojson`](data/world-land.geojson) · [Условия использования Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/)
 - Шрифты DM Sans и Instrument Serif поставляются с лицензиями SIL Open Font License. [DM Sans](assets/OFL-DM-Sans.txt) · [Instrument Serif](assets/OFL-Instrument-Serif.txt)
+
+- В файлах Instrument Serif (Regular, Italic, 400) и DM Sans (переменное начертание 400–700) кириллица отсутствует. Для русских заголовков используются кириллические подмножества Old Standard TT (Regular, Italic, 400), для основного текста — Golos Text (400–700). Латинские символы и логотип по-прежнему набираются исходными гарнитурами. Все четыре семейства распространяются по SIL Open Font License 1.1. [Old Standard TT](assets/OFL-Old-Standard-TT.txt) · [Golos Text](assets/OFL-Golos-Text.txt)

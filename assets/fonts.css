@@ -19,3 +19,28 @@
   font-display: swap;
   src: url('instrument-serif-italic.woff2') format('woff2');
 }
+
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('old-standard-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: 'Old Standard TT';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('old-standard-cyrillic-italic.woff2') format('woff2');
+  unicode-range: U+0400-052F;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('golos-cyrillic.woff2') format('woff2');
+  unicode-range: U+0400-052F;
+}

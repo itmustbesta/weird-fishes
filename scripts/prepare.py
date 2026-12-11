@@ -59,7 +59,10 @@ def download(row, previous, illustrations):
         if title not in records:
             pages = wiki('commons.wikimedia.org', prop='imageinfo', iiprop='url|extmetadata|size', iiurlwidth=1280, iiextmetadatalanguage='en', titles=title)['pages']
             info = pages[0]['imageinfo'][0]
-            records[title] = dict(matching_file(info), title=title)
+            media = matching_file(info)
+            if not media:
+                raise ValueError(f'No eligible attribution and license for {title}')
+            records[title] = dict(media, title=title)
         media = records[title]
         if not full.exists() or not small.exists():
             image = ImageOps.exif_transpose(retrieve(media)).convert('RGBA')
@@ -79,24 +82,43 @@ def download(row, previous, illustrations):
     print(number, len(result), flush=True)
     return number, result
 
-def assemble(assets):
-    taxa = dict(line.split('|', 1) for line in (DATA / 'review-input.txt').read_text(encoding='utf-8-sig').splitlines() if line.strip())
-    rows = (DATA / 'editorial.txt').read_text(encoding='utf-8-sig').splitlines()
-    taxonomy_file = DATA / 'taxonomy-observations.json'
-    reviewed = read_json(taxonomy_file) if taxonomy_file.exists() else {}
+def editorial_rows(path):
+    rows = {}
+    for line in path.read_text(encoding='utf-8-sig').splitlines():
+        if not line.strip():
+            continue
+        number, raw = line.split('|', 1)
+        if not number.isascii() or not number.isdecimal() or len(number) < 3 or number in rows:
+            raise ValueError(f'{path.name}: invalid or duplicate catalogue number {number}')
+        rows[number] = raw.split('|')
+    return rows
+
+def assemble(assets, reviewed):
+    taxa = editorial_rows(DATA / 'review-input.txt')
+    rows = editorial_rows(DATA / 'editorial.txt')
+    russian = editorial_rows(DATA / 'editorial-ru.txt')
+    if not rows.keys() == russian.keys() == taxa.keys() == assets.keys():
+        raise ValueError('The two editorial files, taxon list and image credits must have the same IDs')
     editorial_taxa = read_json(DATA / 'taxon-editorial.json')
     catalog = []
-    for row in sorted(filter(str.strip, rows), key=lambda row: int(row.split('|', 1)[0])):
-        number, name, habitat, geography, cm, measure, depth, colours, traits, headline, description, *facts, groups = row.split('|')
-        scientific, article, *_ = taxa[number].split('|')
-        cache = DATA / f'.candidate-{number}.json'
-        if cache.exists():
-            cached = read_json(cache)
-            reviewed[number] = {key: cached[key] for key in ('gbif', 'observations') if key in cached}
+    taxon_ids = set()
+    for number in sorted(rows, key=int):
+        name, habitat, geography, cm, measure, depth, colours, traits, headline, description, *facts, groups = rows[number]
+        ru_name, ru_geography, ru_headline, ru_description, *ru_facts, ru_depth = russian[number]
+        scientific, article, *_ = taxa[number]
         review = reviewed.get(number, {})
         match = review.get('gbif', {})
+        if (len(ru_facts) != len(facts) or len(facts) < 2 or
+                not all(russian[number][:-1]) or bool(depth) != bool(ru_depth)):
+            raise ValueError(f'{number}: incomplete Russian editorial copy')
+        if not assets[number] or not match.get('family') or not match.get('genus'):
+            raise ValueError(f'{number}: missing media or taxonomic data')
         taxonomy = {rank: match[rank] for rank in ('kingdom', 'phylum', 'order', 'family', 'genus') if match.get(rank)}
         taxon = match.get('acceptedUsageKey') or match.get('usageKey')
+        if taxon in taxon_ids:
+            raise ValueError(f'{number}: duplicate GBIF taxon {taxon}')
+        if taxon:
+            taxon_ids.add(taxon)
         sources = [{'label': 'FishBase — species summary', 'url': 'https://www.fishbase.se/summary/' + scientific.replace(' ', '-') + '.html'}, {'label': 'Species account and references', 'url': 'https://en.wikipedia.org/wiki/' + url.quote(article.replace(' ', '_'))}]
         if taxon:
             sources.append({'label': 'GBIF — taxonomy and occurrences', 'url': f'https://www.gbif.org/species/{taxon}'})
@@ -104,9 +126,9 @@ def assemble(assets):
         shown_name = details.get('scientific', scientific)
         aliases = [scientific] if shown_name != scientific else []
         sources.extend(details.get('sources', []))
-        catalog.append(dict(id=number, number=number, name=name, scientific=shown_name, aliases=aliases, taxonomy=taxonomy, habitat=habitat, geography=geography, size={'cm':float(cm), 'measure':measure}, depth=depth or None, colors=colours.split(','), traits=traits.split(','), headline=headline, description=description, facts=facts, collections=groups.split(',') if groups else [], sources=sources, observations=review.get('observations', []), images=assets.get(number, [])))
-    write_json(taxonomy_file, reviewed)
-    write_json(DATA / 'catalog.json', catalog)
+        ru = dict(name=ru_name, geography=ru_geography, headline=ru_headline, description=ru_description, facts=ru_facts, depth=ru_depth or None)
+        catalog.append(dict(id=number, number=number, name=name, scientific=shown_name, aliases=aliases, taxonomy=taxonomy, habitat=habitat, geography=geography, size={'cm':float(cm), 'measure':measure}, depth=depth or None, colors=colours.split(','), traits=traits.split(','), headline=headline, description=description, facts=facts, collections=groups.split(',') if groups else [], sources=sources, observations=review.get('observations', []), images=assets[number], ru=ru))
+    return catalog
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -115,6 +137,8 @@ def main():
     args = parser.parse_args()
     registry = DATA / 'image-credits.json'
     assets = read_json(registry) if registry.exists() else {}
+    taxonomy_file = DATA / 'taxonomy-observations.json'
+    reviewed = read_json(taxonomy_file) if taxonomy_file.exists() else {}
     if not args.offline:
         media = read_json(DATA / 'photos.json')
         if args.species:
@@ -131,11 +155,24 @@ def main():
                 except Exception as error:
                     errors.append(tasks[task])
                     print(tasks[task], error, file=sys.stderr, flush=True)
+        if errors:
+            raise SystemExit('Download failed for: ' + ', '.join(sorted(errors)))
+        taxa = editorial_rows(DATA / 'review-input.txt')
+        for number in media:
+            cache = DATA / f'.candidate-{number}.json'
+            if cache.exists():
+                candidate = read_json(cache)
+                expected = taxa[number][0]
+                if candidate.get('scientific') != expected:
+                    raise ValueError(f'{number}: research cache belongs to another taxon')
+                review = reviewed.setdefault(number, {})
+                review.update({key: candidate[key] for key in ('gbif', 'observations') if key in candidate})
         assets = dict(sorted(assets.items()))
+    catalog = assemble(assets, reviewed)
+    if not args.offline:
         write_json(registry, assets)
-    assemble(assets)
-    if not args.offline and errors:
-        raise SystemExit('Download failed for: ' + ', '.join(errors))
+        write_json(taxonomy_file, reviewed)
+    write_json(DATA / 'catalog.json', catalog)
 
 if __name__ == '__main__':
     main()

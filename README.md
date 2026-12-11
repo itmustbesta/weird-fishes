@@ -1,8 +1,8 @@
-﻿# weird fishes.
+# weird fishes.
 
-Англоязычный статический журнал о рыбах. В каталоге 30 интерактивных досье и пять редакционных подборок. Discover показывает рыбу дня, а Species и Explore объединяют поиск и фильтры по среде, цвету и форме. В My Fishes можно вести избранное, личный топ, коллекции и заметки.
+Статический журнал о рыбах на русском и английском языках. В каталоге 30 интерактивных досье и семь редакционных подборок. На главной показана рыба дня, а поиск работает по русским, английским и научным названиям. Фильтры по среде, цвету и форме можно сочетать. В разделе «Мои рыбы» можно вести избранное, личный топ, коллекции и заметки.
 
-[Открыть Weird Fishes на GitHub Pages](https://sparrow2033.github.io/weird-fishes/)
+[Открыть Weird Fishes на GitHub Pages](https://itmustbesta.github.io/weird-fishes/)
 
 ## Запуск
 
@@ -28,17 +28,17 @@ node scripts/validate.mjs
 
 ## Личная библиотека
 
-Избранное, топ, коллекции и заметки хранятся в `localStorage` для каждого профиля браузера и адреса сайта. Публикация сохраняет локальную библиотеку по её исходному адресу. Для переноса на Pages используйте **My Fishes → Library backup → Export JSON** в локальной копии и **Import JSON** на опубликованном сайте. Перед заменой текущей библиотеки приложение проверяет данные и запрашивает подтверждение.
+Избранное, топ, коллекции и заметки хранятся в `localStorage` для каждого профиля браузера и адреса сайта. Публикация сохраняет локальную библиотеку по её исходному адресу. Для переноса на Pages используйте **Мои рыбы → Резервная копия библиотеки → Экспорт JSON** в локальной копии и **Импорт JSON** на опубликованном сайте. Перед заменой текущей библиотеки приложение проверяет данные и запрашивает подтверждение. RU / EN сохраняется отдельно для этого же адреса. Резервная копия по-прежнему содержит только данные библиотеки.
 
 ## Публикация
 
 GitHub Pages публикует папку `/(root)` ветки `main` в режиме **Deploy from a branch**. Изменения в `main` запускают обновление сайта. Файл `.nojekyll` позволяет GitHub Pages обслуживать статические файлы напрямую. [Инструкция GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Для другого статического хостинга разместите `index.html`, `styles.css`, `app.js`, `design.js`, `library.js`, папку `assets/` и файлы `data/catalog.json`, `data/world.json` в общей папке публикации с сохранением путей. Прямые ссылки вроде `#/fish/001` работают в подпапках.
+Для другого статического хостинга разместите `index.html`, `styles.css`, `app.js`, `design.js`, `library.js`, `i18n.js`, `translations.js`, папку `assets/` и файлы `data/catalog.json`, `data/world.json` в общей папке публикации с сохранением путей. Прямые ссылки вроде `#/fish/001` работают в подпапках.
 
 ## Codex Cloud
 
-В **Settings → Codex Cloud → Environments** создайте окружение `weird-fishes` и выберите подключённый GitHub-репозиторий `Sparrow2033/weird-fishes`. Начальная ветка для задач — `main`. Для обычной разработки достаточно Python 3 и Node.js 22+. [Официальное руководство по средам Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
+В **Settings → Codex Cloud → Environments** создайте окружение `weird-fishes` и выберите подключённый GitHub-репозиторий `itmustbesta/weird-fishes`. Начальная ветка для задач — `main`. Для обычной разработки достаточно Python 3 и Node.js 22+. [Официальное руководство по средам Codex Cloud](https://learn.chatgpt.com/docs/environments/cloud-environments)
 
 | Параметр | Значение |
 | --- | --- |
@@ -52,6 +52,7 @@ GitHub Pages публикует папку `/(root)` ветки `main` в реж
 ## Файлы проекта
 
 - [`index.html`](index.html), [`app.js`](app.js) и [`styles.css`](styles.css) содержат интерфейс и навигацию. [`design.js`](design.js) содержит списки визуальных признаков, среды обитания и редакционные подборки.
+- [`translations.js`](translations.js) содержит перевод интерфейса, [`data/editorial-ru.txt`](data/editorial-ru.txt) — перевод досье.
 - [`data/catalog.json`](data/catalog.json) — структурированный каталог для сайта.
 - [`scripts/`](scripts/) — поиск материалов, сборка каталога, подготовка карты и проверка данных.
 - [`AGENTS.md`](AGENTS.md) — устройство проекта и рабочие команды для Codex.

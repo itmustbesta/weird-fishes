@@ -10,8 +10,8 @@
   --muted: #a5b5c9;
   --accent: #efa58e;
   --line: #34445a;
-  --display: 'Instrument Serif', Georgia, serif;
-  --body: 'DM Sans', system-ui, sans-serif;
+  --display: 'Instrument Serif', 'Old Standard TT', Georgia, serif;
+  --body: 'DM Sans', 'Golos Text', system-ui, sans-serif;
   --mono: ui-monospace, 'Cascadia Mono', monospace;
 }
 *,
@@ -68,6 +68,14 @@ h1,
 h2,
 h3 {
   font-weight: 400;
+}
+html[lang='ru'] :is(h1, h2, h3, .tagline) {
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+html[lang='ru'] .hero h1,
+html[lang='ru'] .profile h1 {
+  font-size: clamp(2.6rem, 5vw, 5.7rem);
 }
 h1,
 h2,
@@ -200,6 +208,27 @@ em {
   display: flex;
   gap: 13px;
   align-items: center;
+}
+.language-switch {
+  display: flex;
+  border: 1px solid var(--line);
+}
+.language-switch button {
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: 600 0.7rem var(--mono);
+}
+.language-switch button + button {
+  border-inline-start: 1px solid var(--line);
+}
+.language-switch button:hover,
+.language-switch button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--panel);
 }
 .icon-button {
   display: inline-grid;
@@ -1276,4 +1305,11 @@ dialog .dialog-actions {
 .hero-figure .image-illustration {
   object-fit: contain;
   padding: 7%;
+}
+
+@media (max-width: 470px) {
+  html[lang='ru'] .hero h1,
+  html[lang='ru'] .profile h1 {
+    font-size: clamp(1.95rem, 8.6vw, 2.85rem);
+  }
 }

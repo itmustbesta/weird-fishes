@@ -1,5 +1,6 @@
 import { colours, habitats, shapes, collections, paths } from './design.js';
 import { createLibrary, normalise } from './library.js';
+import { language, number, setLanguage, t } from './i18n.js';
 
 const main = document.querySelector('#content');
 const header = document.querySelector('#header');
@@ -30,7 +31,7 @@ const collectionLink = (id) => `#/collections/${id}`;
 const userLink = (id) => `#/my-fishes/${id}`;
 const dataAttrs = (id, index) =>
   `data-id="${attr(id)}"${index === undefined ? '' : ` data-index="${index}"`}`;
-const ordinal = (fish) => `No. ${fish.number}`;
+const ordinal = (fish) => t('No. {number}', { number: fish.number });
 const scientific = (fish) => `<p class="scientific"><i>${attr(fish.scientific)}</i></p>`;
 const keyName = (list, key) => `data-key="${list}" data-value="${attr(key)}"`;
 const pageHead = (title, label, description = '') =>
@@ -43,14 +44,15 @@ const option = (value, label, selected) =>
   `<option value="${attr(value)}"${value === selected ? ' selected' : ''}>${attr(label)}</option>`;
 const image = (fish, index = 0, priority = false) => {
   const file = fish?.images[index];
-  if (!file) return `<div class="image-missing">No licensed image available</div>`;
+  if (!file) return `<div class="image-missing">${t('No licensed image available')}</div>`;
   const variants =
     file.previewWidth < file.width
       ? `srcset="${attr(file.preview)} ${file.previewWidth}w, ${attr(file.path)} ${file.width}w"`
       : '';
-  return `<img class="fish-image${file.kind === 'Illustration' ? ' image-illustration' : ''}" src="${attr(file.path)}" ${variants} sizes="${priority ? '(max-width: 740px) 100vw, 65vw' : '(max-width: 740px) 48vw, 30vw'}" width="${file.width}" height="${file.height}" alt="${attr(file.kind === 'Illustration' ? `${fish.name}, scientific illustration` : fish.name)}" decoding="async" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
+  return `<img class="fish-image${file.kind === 'Illustration' ? ' image-illustration' : ''}" src="${attr(file.path)}" ${variants} sizes="${priority ? '(max-width: 740px) 100vw, 65vw' : '(max-width: 740px) 48vw, 30vw'}" width="${file.width}" height="${file.height}" alt="${attr(file.kind === 'Illustration' ? `${fish.name} · ${t('Scientific illustration')}` : fish.name)}" decoding="async" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
 };
 
+let sourceCatalog = [];
 let catalog = [];
 let byId;
 let library;
@@ -99,9 +101,13 @@ function apply(change, message, replacement) {
   setStatus(message);
 }
 
+function favouriteLabel(fish, saved) {
+  return t(saved ? 'Remove {name} from favourites' : 'Add {name} to favourites', { name: fish.name });
+}
+
 function card(fish) {
   const saved = state().favourites.includes(fish.id);
-  return `<article class="fish-card"><a href="${fishLink(fish.id)}"><div class="image-wrap">${image(fish)}</div><div class="card-copy"><p class="index">${ordinal(fish)}</p><h3>${attr(fish.name)}</h3>${scientific(fish)}</div></a>${iconAction('favourite', saved ? `Remove ${fish.name} from favourites` : `Add ${fish.name} to favourites`, 'heart', `${dataAttrs(fish.id)} aria-pressed="${saved}"`)}</article>`;
+  return `<article class="fish-card"><a href="${fishLink(fish.id)}"><div class="image-wrap">${image(fish)}</div><div class="card-copy"><p class="index">${ordinal(fish)}</p><h3>${attr(fish.name)}</h3>${scientific(fish)}</div></a>${iconAction('favourite', favouriteLabel(fish, saved), 'heart', `${dataAttrs(fish.id)} aria-pressed="${saved}"`)}</article>`;
 }
 
 function grid(fish) {
@@ -113,7 +119,8 @@ function collectionCard(group, type = 'editorial') {
       ? catalog.filter((fish) => fish.collections.includes(group.id)).map((fish) => fish.id)
       : group.items;
   const cover = byId.get(group.cover) ?? byId.get(entries[0]);
-  return `<article class="collection-card"><a href="${type === 'editorial' ? collectionLink(group.id) : userLink(group.id)}"><div class="image-wrap">${cover ? image(cover) : '<div class="image-missing">Choose a fish for the cover</div>'}</div><div class="collection-copy"><p class="index">${entries.length} species</p><h3>${attr(group.name ?? group.title)}</h3>${group.description ? `<p>${attr(group.description)}</p>` : ''}</div></a></article>`;
+  const description = type === 'editorial' ? group[language].description : group.description;
+  return `<article class="collection-card"><a href="${type === 'editorial' ? collectionLink(group.id) : userLink(group.id)}"><div class="image-wrap">${cover ? image(cover) : `<div class="image-missing">${t('Choose a fish for the cover')}</div>`}</div><div class="collection-copy"><p class="index">${t('{count} species', { count: number(entries.length) })}</p><h3>${attr(type === 'editorial' ? group[language].name : group.title)}</h3>${description ? `<p>${attr(description)}</p>` : ''}</div></a></article>`;
 }
 
 function featured() {
@@ -127,18 +134,18 @@ function discover() {
   const fish = featured();
   currentFeature = fish.id;
   const photo = fish.images[0];
-  return `<div class="shell"><section class="masthead" aria-label="Weird Fishes"><div><p class="eyebrow">An independent field guide</p><p class="tagline">An appreciation of&nbsp;fish.</p></div><div class="masthead-aside"><span class="micro">The field guide · Vol. 01</span><p>A collection of remarkable fish for the aesthetically curious.</p></div></section>
-  <section class="hero" aria-labelledby="featured-name"><div class="hero-copy"><div class="hero-meta"><span class="eyebrow">Featured species</span><span class="index">${ordinal(fish)}</span></div><h1 id="featured-name"${fish.name.length > 18 ? ' class="long-name"' : ''}>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.headline)} ${attr(fish.description.split('. ')[0].replace(/\.$/, ''))}.</p><a class="button primary" href="${fishLink(fish.id)}">View species ${icon('arrow')}</a></div><figure class="hero-figure"><a href="${fishLink(fish.id)}" aria-label="Open ${attr(fish.name)} dossier">${image(fish, 0, true)}</a><span class="hero-corner">${icon('diagonal')}</span>${photo ? `<figcaption>${photo.kind === 'Illustration' ? 'Illustration · ' : ''}${external(photo.source, photo.author)}</figcaption>` : ''}</figure></section>
-  <div class="after-hero"><span class="micro">${catalog.length} species in the field guide</span><button class="text-link" type="button" data-action="surprise">${icon('shuffle')} Surprise me</button></div>
-  <section class="section" id="editorial">${intro('Curated collections', 'From the editors', link('#/species', 'Browse all species'))}<div class="collection-grid">${collections.map((group) => collectionCard(group)).join('')}</div></section>
-  <section class="editorial-grid section" aria-label="Ways to explore"><article class="editorial-card"><p class="eyebrow">Fish Spectrum</p><h2>Find your colour.</h2><div class="swatches" aria-hidden="true">${Object.values(
+  return `<div class="shell"><section class="masthead" aria-label="Weird Fishes"><div><p class="eyebrow">${t('An independent field guide')}</p><p class="tagline">${t('An appreciation of fish.').replace(/ (\S+)$/, '&nbsp;$1')}</p></div><div class="masthead-aside"><span class="micro">${t('The field guide · Vol. 01')}</span><p>${t('A collection of remarkable fish for the aesthetically curious.')}</p></div></section>
+  <section class="hero" aria-labelledby="featured-name"><div class="hero-copy"><div class="hero-meta"><span class="eyebrow">${t('Featured species')}</span><span class="index">${ordinal(fish)}</span></div><h1 id="featured-name"${fish.name.length > 18 ? ' class="long-name"' : ''}>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.headline)} ${attr(fish.description.split('. ')[0].replace(/\.$/, ''))}.</p><a class="button primary" href="${fishLink(fish.id)}">${t('View species')} ${icon('arrow')}</a></div><figure class="hero-figure"><a href="${fishLink(fish.id)}" aria-label="${attr(t('Open dossier: {name}', { name: fish.name }))}">${image(fish, 0, true)}</a><span class="hero-corner">${icon('diagonal')}</span>${photo ? `<figcaption>${photo.kind === 'Illustration' ? `${t('Illustration')} · ` : ''}${external(photo.source, photo.author)}</figcaption>` : ''}</figure></section>
+  <div class="after-hero"><span class="micro">${t('{count} species in the field guide', { count: number(catalog.length) })}</span><button class="text-link" type="button" data-action="surprise">${icon('shuffle')} ${t('Surprise me')}</button></div>
+  <section class="section" id="editorial">${intro(t('Curated collections'), t('From the editors'), link('#/species', t('Browse all species')))}<div class="collection-grid">${collections.map((group) => collectionCard(group)).join('')}</div></section>
+  <section class="editorial-grid section" aria-label="${attr(t('Ways to explore'))}"><article class="editorial-card"><p class="eyebrow">${t('Fish Spectrum')}</p><h2>${t('Find your colour.')}</h2><div class="swatches" aria-hidden="true">${Object.values(
     colours,
   )
     .slice(0, 7)
     .map((colour) => `<span style="--swatch:${colour}"></span>`)
     .join(
       '',
-    )}</div>${link('#/explore', 'Explore by colour')}</article><article class="editorial-card"><p class="eyebrow">Morphology</p><h2>Strange shapes.</h2><div class="silhouettes" aria-hidden="true">${['Rounded', 'Angular', 'Ribbon-like', 'Wing-like fins'].map(silhouette).join('')}</div>${link('#/explore?view=shape', 'Explore by shape')}</article></section></div>`;
+    )}</div>${link('#/explore', t('Explore by colour'))}</article><article class="editorial-card"><p class="eyebrow">${t('Morphology')}</p><h2>${t('Strange shapes.')}</h2><div class="silhouettes" aria-hidden="true">${['Rounded', 'Angular', 'Ribbon-like', 'Wing-like fins'].map(silhouette).join('')}</div>${link('#/explore?view=shape', t('Explore by shape'))}</article></section></div>`;
 }
 
 function readFilters(params) {
@@ -167,38 +174,45 @@ function filterTokens(key, selected, type, fromProfile = false) {
       const graphic =
         type === 'colour' ? `<span class="dot" style="--swatch:${colours[name]}"></span>` : silhouette(name);
       if (fromProfile)
-        return `<a class="token" href="#/explore?${type}=${encodeURIComponent(name)}">${type === 'colour' ? graphic : ''}${attr(name[0].toUpperCase() + name.slice(1))}</a>`;
-      return `<button type="button" class="token ${type === 'shape' ? 'shape-button' : ''}" data-action="filter" ${keyName(type, name)} aria-pressed="${selected.has(name)}">${graphic}${attr(name[0].toUpperCase() + name.slice(1))}</button>`;
+        return `<a class="token" href="#/explore?${type}=${encodeURIComponent(name)}">${type === 'colour' ? graphic : ''}${attr(t(name[0].toUpperCase() + name.slice(1)))}</a>`;
+      return `<button type="button" class="token ${type === 'shape' ? 'shape-button' : ''}" data-action="filter" ${keyName(type, name)} aria-pressed="${selected.has(name)}">${graphic}${attr(t(name[0].toUpperCase() + name.slice(1)))}</button>`;
     })
     .join('');
 }
 
 function catalogPage(explore) {
-  return `<div class="shell">${explore ? pageHead('Explore', 'Spectrum & morphology', 'Follow a colour or a shape through the catalogue. Choose several to narrow your search.') : pageHead('Species', 'The catalogue', 'Search the field guide by common or scientific name, habitat, colour and shape.')}
-  <section class="filter-panel" aria-label="Filter species"><div class="filter-row">
-  <label class="field grow">Search species<input type="search" id="species-query" value="${attr(filters.q)}" placeholder="Name or scientific name" autocomplete="off"></label>
-  <label class="field">Habitat<select id="species-habitat" aria-label="Habitat">${option('', 'All habitats', filters.habitat)}${habitats.map((habitat) => option(habitat, habitat, filters.habitat)).join('')}</select></label>
-  <label class="field">Sort by<select id="species-sort" aria-label="Sort by">${[
-    ['', 'Catalogue number'],
-    ['az', 'Name A–Z'],
-    ['za', 'Name Z–A'],
-    ['small', 'Size (smallest first)'],
-    ['large', 'Size (largest first)'],
+  return `<div class="shell">${explore ? pageHead(t('Explore'), t('Spectrum & morphology'), t('Follow a colour or a shape through the catalogue. Choose several to narrow your search.')) : pageHead(t('Species'), t('The catalogue'), t('Search the field guide by common or scientific name, habitat, colour and shape.'))}
+  <section class="filter-panel" aria-label="${attr(t('Filter species'))}"><div class="filter-row">
+  <label class="field grow">${t('Search species')}<input type="search" id="species-query" value="${attr(filters.q)}" placeholder="${attr(t('Name or scientific name'))}" autocomplete="off"></label>
+  <label class="field">${t('Habitat')}<select id="species-habitat" aria-label="${attr(t('Habitat'))}">${option('', t('All habitats'), filters.habitat)}${habitats.map((habitat) => option(habitat, t(habitat), filters.habitat)).join('')}</select></label>
+  <label class="field">${t('Sort by')}<select id="species-sort" aria-label="${attr(t('Sort by'))}">${[
+    ['', t('Catalogue number')],
+    ['az', t('Name A–Z')],
+    ['za', t('Name Z–A')],
+    ['small', t('Size (smallest first)')],
+    ['large', t('Size (largest first)')],
   ]
     .map(([value, name]) => option(value, name, filters.sort))
     .join('')}</select></label>
-  ${action('reset', 'Reset filters')}</div>
-  <details class="filter-group" ${explore || filters.colour.size ? 'open' : ''}><summary>Fish Spectrum · Colour</summary><div class="tokens">${filterTokens(Object.keys(colours), filters.colour, 'colour')}</div></details>
-  <details class="filter-group" ${explore || filters.shape.size ? 'open' : ''} ${route.params.get('view') === 'shape' ? 'id="morphology"' : ''}><summary>Morphology · Shape</summary><div class="tokens">${filterTokens(Object.keys(shapes), filters.shape, 'shape')}</div></details></section><p id="result-count" class="result-count micro" aria-live="polite"></p><div id="results"></div></div>`;
+  ${action('reset', t('Reset filters'))}</div>
+  <details class="filter-group" ${explore || filters.colour.size ? 'open' : ''}><summary>${t('Fish Spectrum · Colour')}</summary><div class="tokens">${filterTokens(Object.keys(colours), filters.colour, 'colour')}</div></details>
+  <details class="filter-group" ${explore || filters.shape.size ? 'open' : ''} ${route.params.get('view') === 'shape' ? 'id="morphology"' : ''}><summary>${t('Morphology · Shape')}</summary><div class="tokens">${filterTokens(Object.keys(shapes), filters.shape, 'shape')}</div></details></section><p id="result-count" class="result-count micro" aria-live="polite"></p><div id="results"></div></div>`;
 }
 
+const normalizeSearch = (text) =>
+  text.toLowerCase().normalize('NFC').replaceAll('ё', 'е').replace(/[-‐‑–]/g, ' ');
+
 function matchesText(fish, query) {
-  const name = `${fish.name} ${fish.scientific} ${(fish.aliases ?? []).join(' ')}`.toLowerCase();
-  return query
-    .toLowerCase()
-    .trim()
-    .split(/\s+/)
-    .every((word) => name.includes(word));
+  return normalizeSearch(query).trim().split(/\s+/).every((word) => fish.searchName.includes(word));
+}
+
+function localizeCatalog() {
+  catalog = sourceCatalog.map((fish) => ({
+    ...fish,
+    ...(language === 'ru' ? fish.ru : {}),
+    searchName: normalizeSearch([fish.name, fish.ru?.name, fish.scientific, ...fish.aliases].join(' ')),
+  }));
+  byId = new Map(catalog.map((fish) => [fish.id, fish]));
 }
 
 function refreshResults() {
@@ -212,38 +226,38 @@ function refreshResults() {
       [...filters.shape].every((shape) => fish.traits.includes(shape)),
   );
   const sorters = {
-    az: (a, b) => a.name.localeCompare(b.name),
-    za: (a, b) => b.name.localeCompare(a.name),
+    az: (a, b) => a.name.localeCompare(b.name, language),
+    za: (a, b) => b.name.localeCompare(a.name, language),
     small: (a, b) => a.size.cm - b.size.cm,
     large: (a, b) => b.size.cm - a.size.cm,
   };
   if (filters.sort) matches.sort(sorters[filters.sort]);
-  document.querySelector('#result-count').textContent = `${matches.length} of ${catalog.length} species`;
+  document.querySelector('#result-count').textContent = t('{count} of {total} species', { count: number(matches.length), total: number(catalog.length) });
   const more =
     matches.length > visibleResults
-      ? `<div class="result-count">${action('more', 'Show more species')}</div>`
+      ? `<div class="result-count">${action('more', t('Show more species'))}</div>`
       : '';
   results.innerHTML = matches.length
     ? grid(matches.slice(0, visibleResults)) + more
     : empty(
-        'No fish match these filters.',
-        'Try removing a colour or shape, or clearing your search.',
-        action('reset', 'Clear filters'),
+        t('No fish match these filters.'),
+        t('Try removing a colour or shape, or clearing your search.'),
+        action('reset', t('Clear filters')),
       );
 }
 
 function imageCredit(media) {
-  return `${attr(media.kind)} by ${attr(media.author)} · ${external(media.licenseUrl, media.license)} · ${external(media.source, 'Original file')} · resized and encoded as WebP`;
+  return `${attr(t('{kind} by {author}', { kind: t(media.kind), author: media.author }))} · ${external(media.licenseUrl, media.license)} · ${external(media.source, t('Original file'))} · ${t('resized and encoded as WebP')}`;
 }
 
 function facts(fish) {
   const facts = [
-    ['Habitat', fish.habitat],
-    ['Distribution', fish.geography],
-    ['Size', `${fish.size.cm} cm · ${fish.size.measure}`],
-    ['Depth', fish.depth],
+    [t('Habitat'), t(fish.habitat)],
+    [t('Distribution'), fish.geography],
+    [t('Size'), `${number(fish.size.cm)} ${t('cm')} · ${t(fish.size.measure)}`],
+    [t('Depth'), fish.depth],
   ];
-  return `<section class="panel"><h2>Field notes</h2><dl class="data-list">${facts
+  return `<section class="panel"><h2>${t('Field notes')}</h2><dl class="data-list">${facts
     .filter(([, value]) => value)
     .map(([name, value]) => `<div><dt>${name}</dt><dd>${attr(value)}</dd></div>`)
     .join(
@@ -253,7 +267,11 @@ function facts(fish) {
 
 function taxonomy(fish) {
   const tree = Object.entries({ ...fish.taxonomy, species: fish.scientific });
-  return `<section class="panel"><h2>Taxonomy</h2><ol class="taxa">${tree.map(([rank, name], index) => `<li style="--level:${index}"><span>${rank}</span>${attr(name)}</li>`).join('')}</ol></section>`;
+  return `<section class="panel"><h2>${t('Taxonomy')}</h2><ol class="taxa">${tree.map(([rank, name], index) => `<li style="--level:${index}"><span>${t(rank)}</span>${attr(name)}</li>`).join('')}</ol></section>`;
+}
+
+function mapMarkup(fish) {
+  return observationMap(fish) || '<span id="observation-map" hidden></span>';
 }
 
 function observationMap(fish) {
@@ -261,33 +279,35 @@ function observationMap(fish) {
   const points = fish.observations
     .map(
       (point) =>
-        `<a href="https://www.gbif.org/occurrence/${point.id}" target="_blank" rel="noopener noreferrer" aria-label="GBIF occurrence ${point.id}"><circle cx="${(point.lon + 180).toFixed(3)}" cy="${(90 - point.lat).toFixed(3)}" r="2.3"><title>Occurrence ${point.id}</title></circle></a>`,
+        `<a href="https://www.gbif.org/occurrence/${point.id}" target="_blank" rel="noopener noreferrer" aria-label="${attr(t('GBIF occurrence {id}', { id: point.id }))}"><circle cx="${(point.lon + 180).toFixed(3)}" cy="${(90 - point.lat).toFixed(3)}" r="2.3"><title>${t('Occurrence {id}', { id: point.id })}</title></circle></a>`,
     )
     .join('');
   const datasets = new Map(fish.observations.map((point) => [`${point.dataset}/${point.license}`, point]));
   const credits = [...datasets.values()]
     .map(
       (point) =>
-        `<li>${external(`https://www.gbif.org/dataset/${point.dataset}`, `GBIF dataset ${point.dataset.slice(0, 8)}`)} ? ${external(point.license.replace(/^http:/, 'https:'), point.license.includes('/zero/') ? 'CC0' : 'CC BY 4.0')}</li>`,
+        `<li>${external(`https://www.gbif.org/dataset/${point.dataset}`, t('GBIF dataset {id}', { id: point.dataset.slice(0, 8) }))} · ${external(point.license.replace(/^http:/, 'https:'), point.license.includes('/zero/') ? 'CC0' : 'CC BY 4.0')}</li>`,
     )
     .join('');
-  return `<section class="panel"><h2>Recorded sightings</h2><svg class="world-map" viewBox="0 0 360 180" aria-label="Map of selected observation points"><path d="${world}"/>${points}</svg><p class="muted">The dots mark selected observations from GBIF. See Distribution for the species? broader geographic range.</p><details class="filter-group"><summary>Map credits</summary><p>${external('https://www.naturalearthdata.com/about/terms-of-use/', 'Natural Earth ? public domain base map')}</p><ul class="credit-list">${credits}</ul></details></section>`;
+  return `<section class="panel" id="observation-map"><h2>${t('Recorded sightings')}</h2><svg class="world-map" viewBox="0 0 360 180" aria-label="${attr(t('Map of selected observation points'))}"><path d="${world}"/>${points}</svg><p class="muted">${t('The dots mark selected observations from GBIF. See Distribution for the species’ broader geographic range.')}</p><details class="filter-group"><summary>${t('Map credits')}</summary><p>${external('https://www.naturalearthdata.com/about/terms-of-use/', t('Natural Earth · public domain base map'))}</p><ul class="credit-list">${credits}</ul></details></section>`;
 }
 
 function sizeChart(fish) {
   const human = 170;
   const max = Math.max(human, fish.size.cm);
-  return `<section class="panel"><h2>Sense of scale</h2><div class="size-chart"><div><span>${attr(fish.name)} · ${fish.size.cm} cm</span><i style="--size:${(fish.size.cm / max) * 100}%"></i></div><div><span>Human reference height · ${human} cm</span><i style="--size:${(human / max) * 100}%"></i></div></div><p class="muted">Fish measurement: ${attr(fish.size.measure)}.</p></section>`;
+  return `<section class="panel"><h2>${t('Sense of scale')}</h2><div class="size-chart"><div><span>${attr(fish.name)} · ${number(fish.size.cm)} ${t('cm')}</span><i style="--size:${(fish.size.cm / max) * 100}%"></i></div><div><span>${t('Human reference height')} · ${number(human)} ${t('cm')}</span><i style="--size:${(human / max) * 100}%"></i></div></div><p class="muted">${attr(t('Fish measurement: {measure}.', { measure: t(fish.size.measure) }))}</p></section>`;
 }
 
 function similar(fish) {
+  const overlap = (left, right) => {
+    const shared = left.filter((value) => right.includes(value)).length;
+    return shared / (left.length + right.length - shared);
+  };
   return catalog
     .filter((other) => other !== fish)
     .map((other) => ({
       fish: other,
-      score:
-        other.colors.filter((colour) => fish.colors.includes(colour)).length * 2 +
-        other.traits.filter((shape) => fish.traits.includes(shape)).length,
+      score: 2 * overlap(fish.colors, other.colors) + overlap(fish.traits, other.traits),
     }))
     .sort((a, b) => b.score - a.score)
     .slice(0, 4)
@@ -300,20 +320,20 @@ function profile(fish) {
   const note = state().notes[fish.id];
   const shot = (index, priority = false) =>
     fish.images[index]
-      ? `<button class="picture-button image-wrap" type="button" data-action="zoom" ${dataAttrs(fish.id, index)} aria-label="Enlarge ${attr(fish.name)} image ${index + 1}">${image(fish, index, priority)}${icon('zoom')}</button>`
+      ? `<button class="picture-button image-wrap" type="button" data-action="zoom" ${dataAttrs(fish.id, index)} aria-label="${attr(t('Enlarge image {index}: {name}', { name: fish.name, index: index + 1 }))}">${image(fish, index, priority)}${icon('zoom')}</button>`
       : `<div class="image-wrap">${image(fish)}</div>`;
-  return `<article class="shell profile">${link('#/species', 'All species', 'back')}<div class="profile-hero"><div>${shot(0, true)}</div><header class="hero-copy"><p class="eyebrow">Species dossier · ${ordinal(fish)}</p><h1>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.description)}</p><div class="actions">${action('favourite', `${icon('heart')} ${favorite ? 'Favourited' : 'Favourite'}`, `${dataAttrs(fish.id)} aria-pressed="${favorite}"`)}${action('top', position >= 0 ? `Top 10 · #${position + 1}` : 'Add to Top 10', dataAttrs(fish.id))}${action('add-collection', 'Add to collection', dataAttrs(fish.id))}${action('note', note ? 'Edit note' : 'Add note', dataAttrs(fish.id))}</div></header></div>
-  ${fish.images[0]?.kind === 'Illustration' ? '<p class="micro result-count">Scientific illustration</p>' : ''}
-  ${note ? `<div class="notice"><span class="micro">Your note</span><p class="saved-note">${attr(note)}</p>${action('note', 'Edit note', dataAttrs(fish.id))}</div>` : ''}
-  <div class="detail-grid section">${facts(fish)}<section class="panel"><h2>Colour & form</h2><p class="muted">Colour can vary with age, sex or breeding strain.</p><div class="tokens result-count">${filterTokens(fish.colors, [], 'colour', true)}</div><div class="tokens">${filterTokens(fish.traits, [], 'shape', true)}</div></section>${observationMap(fish)}${sizeChart(fish)}${taxonomy(fish)}</div>
-  ${fish.images.length ? `<section class="section">${intro('Image gallery', '')}<div class="gallery">${fish.images.map((_, index) => shot(index)).join('')}</div></section>` : ''}
-  <section class="section">${intro('Similar species', 'Shared colours & shapes')}${grid(similar(fish))}</section>
-  <section class="panel"><h2>Sources & credits</h2><ul class="credit-list">${fish.sources.map((source) => `<li>${external(source.url, source.label)}</li>`).join('')}${fish.images.map((media) => `<li>${imageCredit(media)}</li>`).join('')}</ul></section></article>`;
+  return `<article class="shell profile">${link('#/species', t('All species'), 'back')}<div class="profile-hero"><div>${shot(0, true)}</div><header class="hero-copy"><p class="eyebrow">${t('Species dossier')} · ${ordinal(fish)}</p><h1>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.description)}</p><div class="actions">${action('favourite', `${icon('heart')} ${favorite ? t('Favourited') : t('Favourite')}`, `${dataAttrs(fish.id)} aria-pressed="${favorite}"`)}${action('top', position >= 0 ? t('Top 10 · #{position}', { position: position + 1 }) : t('Add to Top 10'), dataAttrs(fish.id))}${action('add-collection', t('Add to collection'), dataAttrs(fish.id))}${action('note', note ? t('Edit note') : t('Add note'), dataAttrs(fish.id))}</div></header></div>
+  ${fish.images[0]?.kind === 'Illustration' ? `<p class="micro result-count">${t('Scientific illustration')}</p>` : ''}
+  ${note ? `<div class="notice"><span class="micro">${t('Your note')}</span><p class="saved-note">${attr(note)}</p>${action('note', t('Edit note'), dataAttrs(fish.id))}</div>` : ''}
+  <div class="detail-grid section">${facts(fish)}<section class="panel"><h2>${t('Colour & form')}</h2><p class="muted">${t('Colour can vary with age, sex or breeding strain.')}</p><div class="tokens result-count">${filterTokens(fish.colors, [], 'colour', true)}</div><div class="tokens">${filterTokens(fish.traits, [], 'shape', true)}</div></section>${mapMarkup(fish)}${sizeChart(fish)}${taxonomy(fish)}</div>
+  ${fish.images.length ? `<section class="section">${intro(t('Image gallery'), '')}<div class="gallery">${fish.images.map((_, index) => shot(index)).join('')}</div></section>` : ''}
+  <section class="section">${intro(t('Similar species'), t('Shared colours & shapes'))}${grid(similar(fish))}</section>
+  <section class="panel"><h2>${t('Sources & credits')}</h2><ul class="credit-list">${fish.sources.map((source) => `<li>${external(source.url, t(source.label))}</li>`).join('')}${fish.images.map((media) => `<li>${imageCredit(media)}</li>`).join('')}</ul></section></article>`;
 }
 
 function editorialPage(group) {
   const fish = catalog.filter((item) => item.collections.includes(group.id));
-  return `<div class="shell">${pageHead(attr(group.name), 'Curated collection', attr(group.description))}${link('#/discover', 'Back to Discover', 'back')}<p class="result-count micro">${fish.length} species</p>${grid(fish)}</div>`;
+  return `<div class="shell">${pageHead(attr(group[language].name), t('Curated collection'), attr(group[language].description))}${link('#/discover', t('Back to Discover'), 'back')}<p class="result-count micro">${t('{count} species', { count: number(fish.length) })}</p>${grid(fish)}</div>`;
 }
 
 function ordered(ids, list, group = '') {
@@ -321,7 +341,7 @@ function ordered(ids, list, group = '') {
     .map((id, index) => {
       const fish = byId.get(id);
       const item = `${dataAttrs(id, index)} data-list="${list}" data-group="${group}"`;
-      return `<li><span class="index">${String(index + 1).padStart(2, '0')}</span><div class="image-wrap">${image(fish)}</div><a class="ordered-name" href="${fishLink(id)}">${attr(fish.name)}</a><div class="actions">${iconAction('move', `Move ${fish.name} up`, 'up', `${item} data-direction="-1" ${index === 0 ? 'disabled' : ''}`)}${iconAction('move', `Move ${fish.name} down`, 'down', `${item} data-direction="1" ${index === ids.length - 1 ? 'disabled' : ''}`)}${iconAction('remove', `Remove ${fish.name}`, 'close', item)}</div></li>`;
+      return `<li><span class="index">${String(index + 1).padStart(2, '0')}</span><div class="image-wrap">${image(fish)}</div><a class="ordered-name" href="${fishLink(id)}">${attr(fish.name)}</a><div class="actions">${iconAction('move', t('Move {name} up', { name: fish.name }), 'up', `${item} data-direction="-1" ${index === 0 ? 'disabled' : ''}`)}${iconAction('move', t('Move {name} down', { name: fish.name }), 'down', `${item} data-direction="1" ${index === ids.length - 1 ? 'disabled' : ''}`)}${iconAction('remove', t('Remove {name}', { name: fish.name }), 'close', item)}</div></li>`;
     })
     .join('')}</ol>`;
 }
@@ -330,19 +350,19 @@ function myFishes() {
   const data = state();
   const star = byId.get(data.top[0]);
   const notes = Object.entries(data.notes);
-  return `<div class="shell">${pageHead('My Fishes', 'Your private field guide', 'Favourites, personal rankings, collections and notes saved in this browser.')}${library.error ? `<p class="notice" role="alert">${attr(library.error)}</p>` : ''}
-  <div class="user-hero"><div><p class="eyebrow">Your favourite fish</p><h2>${star ? `<a href="${fishLink(star.id)}">${attr(star.name)}</a>` : 'Somewhere out there is your favourite fish.'}</h2>${star ? scientific(star) : link('#/species', 'Find a fish')}</div>${star ? `<div class="image-wrap">${image(star, 0, true)}</div>` : ''}</div>
-  <section class="section">${intro('Favourites', '', `<span class="micro">${data.favourites.length} saved</span>`)}${data.favourites.length ? grid(data.favourites.map((id) => byId.get(id))) : empty('A good place to begin.', 'Use the heart on any species to save it here.', link('#/species', 'Browse species'))}</section>
-  <section class="section">${intro('Personal Top 10', '', action('top-pick', `${icon('plus')} Add or replace`))}${data.top.length ? ordered(data.top, 'top') : empty('The ranking is yours.', 'Pick up to ten fish and put them in the order you want.')}</section>
-  <section class="section">${intro('Collections', '', action('edit-collection', `${icon('plus')} New collection`))}${data.collections.length ? `<div class="collection-grid">${data.collections.map((group) => collectionCard(group, 'personal')).join('')}</div>` : empty('Make a collection of your own.', 'Group fish by colour, shape or anything that catches your eye.')}</section>
-  <section class="section">${intro('Notes', '')}${notes.length ? `<div class="split">${notes.map(([id, note]) => `<article class="panel"><h3><a href="${fishLink(id)}">${attr(byId.get(id).name)}</a></h3><p class="saved-note">${attr(note)}</p>${action('note', 'Edit note', dataAttrs(id))}</article>`).join('')}</div>` : empty('No notes yet.', 'Open a dossier to save a thought about a species.')}</section>
-  <section class="panel"><h3>Library backup</h3><div class="actions">${action('export', 'Export JSON')}${action('import', 'Import JSON')}</div></section></div>`;
+  return `<div class="shell">${pageHead(t('My Fishes'), t('Your private field guide'), t('Favourites, personal rankings, collections and notes saved in this browser.'))}${library.error ? `<p class="notice" role="alert">${attr(t(library.error))}</p>` : ''}
+  <div class="user-hero"><div><p class="eyebrow">${t('Your favourite fish')}</p><h2>${star ? `<a href="${fishLink(star.id)}">${attr(star.name)}</a>` : t('Somewhere out there is your favourite fish.')}</h2>${star ? scientific(star) : link('#/species', t('Find a fish'))}</div>${star ? `<div class="image-wrap">${image(star, 0, true)}</div>` : ''}</div>
+  <section class="section">${intro(t('Favourites'), '', `<span class="micro">${t('{count} saved', { count: number(data.favourites.length) })}</span>`)}${data.favourites.length ? grid(data.favourites.map((id) => byId.get(id))) : empty(t('A good place to begin.'), t('Use the heart on any species to save it here.'), link('#/species', t('Browse species')))}</section>
+  <section class="section">${intro(t('Personal Top 10'), '', action('top-pick', `${icon('plus')} ${t('Add or replace')}`))}${data.top.length ? ordered(data.top, 'top') : empty(t('The ranking is yours.'), t('Pick up to ten fish and put them in the order you want.'))}</section>
+  <section class="section">${intro(t('Collections'), '', action('edit-collection', `${icon('plus')} ${t('New collection')}`))}${data.collections.length ? `<div class="collection-grid">${data.collections.map((group) => collectionCard(group, 'personal')).join('')}</div>` : empty(t('Make a collection of your own.'), t('Group fish by colour, shape or anything that catches your eye.'))}</section>
+  <section class="section">${intro(t('Notes'), '')}${notes.length ? `<div class="split">${notes.map(([id, note]) => `<article class="panel"><h3><a href="${fishLink(id)}">${attr(byId.get(id).name)}</a></h3><p class="saved-note">${attr(note)}</p>${action('note', t('Edit note'), dataAttrs(id))}</article>`).join('')}</div>` : empty(t('No notes yet.'), t('Open a dossier to save a thought about a species.'))}</section>
+  <section class="panel"><h3>${t('Library backup')}</h3><div class="actions">${action('export', t('Export JSON'))}${action('import', t('Import JSON'))}</div></section></div>`;
 }
 
 function personalPage(group) {
-  return `<div class="shell">${pageHead(attr(group.title), 'Your collection', attr(group.description))}${link('#/my-fishes', 'My Fishes', 'back')}
-  ${group.cover ? `<div class="user-hero section"><div><p class="eyebrow">Collection cover</p><h2>${attr(byId.get(group.cover).name)}</h2></div><div class="image-wrap">${image(byId.get(group.cover), 0, true)}</div></div>` : ''}
-  <div class="actions result-count">${action('collection-fish', 'Add fish', dataAttrs(group.id))}${action('edit-collection', 'Edit collection', dataAttrs(group.id))}${action('delete-collection', 'Delete collection', dataAttrs(group.id))}</div>${group.items.length ? ordered(group.items, 'collection', group.id) : empty('This collection is empty.', 'Choose fish to add here, or save them from any dossier.')}</div>`;
+  return `<div class="shell">${pageHead(attr(group.title), t('Your collection'), attr(group.description))}${link('#/my-fishes', t('My Fishes'), 'back')}
+  ${group.cover ? `<div class="user-hero section"><div><p class="eyebrow">${t('Collection cover')}</p><h2>${attr(byId.get(group.cover).name)}</h2></div><div class="image-wrap">${image(byId.get(group.cover), 0, true)}</div></div>` : ''}
+  <div class="actions result-count">${action('collection-fish', t('Add fish'), dataAttrs(group.id))}${action('edit-collection', t('Edit collection'), dataAttrs(group.id))}${action('delete-collection', t('Delete collection'), dataAttrs(group.id))}</div>${group.items.length ? ordered(group.items, 'collection', group.id) : empty(t('This collection is empty.'), t('Choose fish to add here, or save them from any dossier.'))}</div>`;
 }
 
 const nav = [
@@ -352,9 +372,16 @@ const nav = [
   ['my-fishes', 'My Fishes'],
 ];
 
+function renderLocale() {
+  document.documentElement.lang = language;
+  document.querySelector('.skip').textContent = t('Skip to content');
+  document.querySelector('meta[name="description"]').content = t("An independent digital field guide for the aesthetically curious. Discover and collect the world's most extraordinary fish.");
+  footer.innerHTML = `<div class="shell footer-inner"><div>${brand}<p class="micro">${t('An independent field guide')}</p></div><p class="micro">${t('{count} species', { count: number(catalog.length) })} · ${t('An appreciation of fish')}</p></div>`;
+}
+
 function renderHeader() {
   const active = route.page === 'fish' ? 'species' : route.page === 'collections' ? 'discover' : route.page;
-  header.innerHTML = `<div class="shell topbar">${brand}<nav class="nav" aria-label="Main navigation">${nav.map(([key, title]) => `<a href="#/${key}" ${key === active ? 'aria-current="page"' : ''}>${title}</a>`).join('')}</nav><div class="tools"><button type="button" class="search-button" aria-label="Search the field guide" data-action="search">${icon('search')}<kbd aria-hidden="true">/</kbd></button></div></div>`;
+  header.innerHTML = `<div class="shell topbar">${brand}<nav class="nav" aria-label="${attr(t('Main navigation'))}">${nav.map(([key, title]) => `<a href="#/${key}" ${key === active ? 'aria-current="page"' : ''}>${t(title)}</a>`).join('')}</nav><div class="tools"><div class="language-switch" role="group" aria-label="${attr(t('Language'))}">${['ru', 'en'].map((code) => `<button type="button" lang="${code}" data-action="language" data-language="${code}" aria-pressed="${code === language}">${code.toUpperCase()}</button>`).join('')}</div><button type="button" class="search-button" aria-label="${attr(t('Search the field guide'))}" data-action="search">${icon('search')}<kbd aria-hidden="true">/</kbd></button></div></div>`;
 }
 
 function renderPage() {
@@ -363,7 +390,7 @@ function renderPage() {
   const editorial = collections.find((group) => group.id === id);
   const personal = state().collections.find((group) => group.id === id);
   let content;
-  let title = nav.find(([key]) => key === page)?.[1];
+  let title = t(nav.find(([key]) => key === page)?.[1] ?? 'Page not found');
   if (page === 'discover') content = discover();
   if (page === 'species' || page === 'explore') content = catalogPage(page === 'explore');
   if (page === 'fish' && fish) {
@@ -371,7 +398,7 @@ function renderPage() {
     content = profile(fish);
   }
   if (page === 'collections' && editorial) {
-    title = editorial.name;
+    title = editorial[language].name;
     content = editorialPage(editorial);
   }
   if (page === 'my-fishes') {
@@ -383,20 +410,16 @@ function renderPage() {
   }
   main.innerHTML =
     content ??
-    `<div class="shell">${pageHead('Page not found', 'Weird Fishes')}${link('#/discover', 'Back to Discover')}</div>`;
+    `<div class="shell">${pageHead(t('Page not found'), 'Weird Fishes')}${link('#/discover', t('Back to Discover'))}</div>`;
   document.title =
     page === 'discover'
-      ? 'Weird Fishes — An appreciation of fish'
-      : `${title ?? 'Page not found'} — Weird Fishes`;
+      ? t('Weird Fishes — An appreciation of fish')
+      : `${title} — Weird Fishes`;
   refreshResults();
 }
 
 function navigate(focus = false) {
-  const hash = location.hash;
-  if (hash === '#content') {
-    main.focus();
-    return;
-  }
+  const hash = location.hash === '#content' ? '' : location.hash;
   if (dialog.open) dialog.close();
   toast.textContent = '';
   const [path, query] = hash.replace(/^#\/?/, '').split('?');
@@ -415,7 +438,7 @@ function navigate(focus = false) {
 function modal(title, content, lightbox = false) {
   dialog.classList.toggle('lightbox', lightbox);
   dialog.setAttribute('aria-labelledby', 'dialog-title');
-  dialog.innerHTML = `<h2 class="dialog-heading" id="dialog-title">${title}</h2><button class="icon-button dialog-close" type="button" data-action="close" aria-label="Close dialog">${icon('close')}</button>${content}`;
+  dialog.innerHTML = `<h2 class="dialog-heading" id="dialog-title">${title}</h2><button class="icon-button dialog-close" type="button" data-action="close" aria-label="${attr(t('Close dialog'))}">${icon('close')}</button>${content}`;
   if (!dialog.open) dialog.showModal();
   (dialog.querySelector('[autofocus]') ?? dialog.querySelector('.dialog-close')).focus();
 }
@@ -426,8 +449,8 @@ function form(type, content, submit, extra = '') {
 
 function searchModal() {
   modal(
-    'Search the field guide',
-    `<form data-form="search"><label class="field">Name or scientific name<input autofocus type="search" id="global-query" autocomplete="off"></label><button class="button" type="submit">See all matches ${icon('arrow')}</button></form><div class="search-results" id="search-preview" aria-live="polite"></div>`,
+    t('Search the field guide'),
+    `<form data-form="search"><label class="field">${t('Name or scientific name')}<input autofocus type="search" id="global-query" autocomplete="off"></label><button class="button" type="submit">${t('See all matches')} ${icon('arrow')}</button></form><div class="search-results" id="search-preview" aria-live="polite"></div>`,
   );
   updateSearch();
 }
@@ -442,12 +465,12 @@ function updateSearch() {
         )
         .join('')
     : query.trim()
-      ? '<p class="muted">No matching fish.</p>'
+      ? `<p class="muted">${t('No matching fish.')}</p>`
       : '';
 }
 
-function fishSelect(available, selected = '', label = 'Choose a fish') {
-  return `<label class="field">${label}<select name="fish" aria-label="${attr(label)}" required autofocus>${option('', 'Select a species', selected)}${available.map((fish) => option(fish.id, fish.name, selected)).join('')}</select></label>`;
+function fishSelect(available, selected = '', label = t('Choose a fish')) {
+  return `<label class="field">${label}<select name="fish" aria-label="${attr(label)}" required autofocus>${option('', t('Select a species'), selected)}${available.map((fish) => option(fish.id, fish.name, selected)).join('')}</select></label>`;
 }
 
 function topModal(id = '') {
@@ -458,26 +481,26 @@ function topModal(id = '') {
     option(fishId, `#${index + 1} ${byId.get(fishId).name}`, top.length === 10 ? top.at(-1) : ''),
   );
   modal(
-    'Personal Top 10',
+    t('Personal Top 10'),
     existing < 0
       ? form(
           'top',
-          `${fishSelect(available, id)}<label class="field">Position<select name="replace" aria-label="Position">${top.length < 10 ? option('', `Add at #${top.length + 1}`, '') : ''}${places.join('')}</select></label>`,
-          'Save to Top 10',
+          `${fishSelect(available, id)}<label class="field">${t('Position')}<select name="replace" aria-label="${attr(t('Position'))}">${top.length < 10 ? option('', t('Add at #{position}', { position: top.length + 1 }), '') : ''}${places.join('')}</select></label>`,
+          t('Save to Top 10'),
         )
-      : `<p>${attr(byId.get(id).name)} is #${existing + 1} in your ranking.</p>${form('top-remove', `<input type="hidden" name="fish" value="${id}">`, 'Remove from Top 10', link('#/my-fishes', 'See my ranking'))}`,
+      : `<p>${attr(t('{name} is #{position} in your ranking.', { name: byId.get(id).name, position: existing + 1 }))}</p>${form('top-remove', `<input type="hidden" name="fish" value="${id}">`, t('Remove from Top 10'), link('#/my-fishes', t('See my ranking')))}`,
   );
 }
 
 function noteModal(id) {
   const note = state().notes[id] ?? '';
   modal(
-    `Note on ${attr(byId.get(id).name)}`,
+    attr(t('Note on {name}', { name: byId.get(id).name })),
     form(
       'note',
-      `<input type="hidden" name="fish" value="${id}"><label class="field">Your note<textarea autofocus name="note" aria-label="Your note" maxlength="1200" required>${attr(note)}</textarea></label>`,
-      'Save note',
-      note ? action('delete-note', 'Delete note', dataAttrs(id)) : '',
+      `<input type="hidden" name="fish" value="${id}"><label class="field">${t('Your note')}<textarea autofocus name="note" aria-label="${attr(t('Your note'))}" maxlength="1200" required>${attr(note)}</textarea></label>`,
+      t('Save note'),
+      note ? action('delete-note', t('Delete note'), dataAttrs(id)) : '',
     ),
   );
 }
@@ -487,24 +510,24 @@ function editCollection(id, attach = '') {
   const covers = group?.items ?? [];
   collectionMode = { id, attach };
   modal(
-    group ? 'Edit collection' : 'New collection',
+    group ? t('Edit collection') : t('New collection'),
     form(
       'collection',
-      `<label class="field">Name<input autofocus name="title" maxlength="70" value="${attr(group?.title)}" required></label><label class="field">Description<textarea name="description" maxlength="300">${attr(group?.description)}</textarea></label>${covers.length ? `<label class="field">Cover<select name="cover" aria-label="Cover">${covers.map((fishId) => option(fishId, byId.get(fishId).name, group.cover)).join('')}</select></label>` : ''}`,
-      group ? 'Save collection' : 'Create collection',
+      `<label class="field">${t('Name')}<input autofocus name="title" maxlength="70" value="${attr(group?.title)}" required></label><label class="field">${t('Description')}<textarea name="description" maxlength="300">${attr(group?.description)}</textarea></label>${covers.length ? `<label class="field">${t('Cover')}<select name="cover" aria-label="${attr(t('Cover'))}">${covers.map((fishId) => option(fishId, byId.get(fishId).name, group.cover)).join('')}</select></label>` : ''}`,
+      group ? t('Save collection') : t('Create collection'),
     ),
   );
 }
 
 function addToCollection(id) {
   const existing = state().collections.filter((group) => !group.items.includes(id));
-  const create = action('new-with-fish', 'New collection', dataAttrs(id));
-  const choices = `<input type="hidden" name="fish" value="${id}"><label class="field">Choose a collection<select autofocus name="group" aria-label="Choose a collection" required>${existing.map((group) => option(group.id, group.title)).join('')}</select></label>`;
+  const create = action('new-with-fish', t('New collection'), dataAttrs(id));
+  const choices = `<input type="hidden" name="fish" value="${id}"><label class="field">${t('Choose a collection')}<select autofocus name="group" aria-label="${attr(t('Choose a collection'))}" required>${existing.map((group) => option(group.id, group.title)).join('')}</select></label>`;
   modal(
-    'Add to a collection',
+    t('Add to a collection'),
     existing.length
-      ? form('add-to-collection', choices, 'Add fish', create)
-      : `<p class="muted">There are no collections waiting for this fish.</p><div class="dialog-actions">${create}</div>`,
+      ? form('add-to-collection', choices, t('Add fish'), create)
+      : `<p class="muted">${t('There are no collections waiting for this fish.')}</p><div class="dialog-actions">${create}</div>`,
   );
 }
 
@@ -512,14 +535,14 @@ function addCollectionFish(id) {
   const group = state().collections.find((item) => item.id === id);
   const available = catalog.filter((fish) => !group.items.includes(fish.id));
   modal(
-    'Add fish',
+    t('Add fish'),
     available.length
       ? form(
           'add-to-collection',
           `<input type="hidden" name="group" value="${id}">${fishSelect(available)}`,
-          'Add fish',
+          t('Add fish'),
         )
-      : '<p>Every species is already in this collection.</p>',
+      : `<p>${t('Every species is already in this collection.')}</p>`,
   );
 }
 
@@ -528,7 +551,7 @@ function zoom(id, index) {
   const media = fish.images[index];
   modal(
     attr(fish.name),
-    `<figure><img src="${attr(media.path)}" alt="${attr(`${fish.name}, ${media.kind.toLowerCase()}`)}"><figcaption>${imageCredit(media)}</figcaption></figure>${fish.images.length > 1 ? `<div class="actions result-count">${action('zoom', 'Previous', dataAttrs(id, (index + fish.images.length - 1) % fish.images.length))}<span class="micro">${index + 1} / ${fish.images.length}</span>${action('zoom', 'Next', dataAttrs(id, (index + 1) % fish.images.length))}</div>` : ''}`,
+    `<figure><img src="${attr(media.path)}" alt="${attr(`${fish.name} · ${t(media.kind)}`)}"><figcaption>${imageCredit(media)}</figcaption></figure>${fish.images.length > 1 ? `<div class="actions result-count">${action('zoom', t('Previous'), dataAttrs(id, (index + fish.images.length - 1) % fish.images.length))}<span class="micro">${index + 1} / ${fish.images.length}</span>${action('zoom', t('Next'), dataAttrs(id, (index + 1) % fish.images.length))}</div>` : ''}`,
     true,
   );
 }
@@ -548,7 +571,7 @@ function editOrder(button, move) {
       const end = start + Number(direction);
       if (end >= 0 && end < items.length) [items[start], items[end]] = [items[end], items[start]];
     },
-    move ? 'Order updated.' : 'Fish removed.',
+    move ? t('Order updated.') : t('Fish removed.'),
   );
 }
 
@@ -566,6 +589,18 @@ function exportBackup() {
 }
 
 const commands = {
+  language: (button) => {
+    const next = button.dataset.language;
+    if (next === language) return;
+    if (next !== 'ru' && next !== 'en') return;
+    setLanguage(next);
+    localizeCatalog();
+    renderLocale();
+    renderHeader();
+    renderPage();
+    toast.textContent = '';
+    header.querySelector('[data-language="' + next + '"]').focus({ preventScroll: true });
+  },
   search: searchModal,
   close: () => dialog.close(),
   surprise: () => {
@@ -587,15 +622,15 @@ const commands = {
       )) {
         control.setAttribute('aria-pressed', added);
         if (control.classList.contains('button'))
-          control.innerHTML = `${icon('heart')} ${added ? 'Favourited' : 'Favourite'}`;
+          control.innerHTML = `${icon('heart')} ${added ? t('Favourited') : t('Favourite')}`;
         else {
-          const label = `${added ? 'Remove' : 'Add'} ${byId.get(button.dataset.id).name} ${added ? 'from' : 'to'} favourites`;
+          const label = favouriteLabel(byId.get(button.dataset.id), added);
           control.setAttribute('aria-label', label);
           control.title = label;
         }
       }
     }
-    setStatus(added ? 'Added to favourites.' : 'Removed from favourites.');
+    setStatus(added ? t('Added to favourites.') : t('Removed from favourites.'));
   },
   filter: (button) => {
     const group = filters[button.dataset.key];
@@ -624,7 +659,7 @@ const commands = {
   'delete-note': (button) =>
     apply((data) => {
       delete data.notes[button.dataset.id];
-    }, 'Note deleted.'),
+    }, t('Note deleted.')),
   'edit-collection': (button) => editCollection(button.dataset.id),
   'new-with-fish': (button) => editCollection('', button.dataset.id),
   'add-collection': (button) => addToCollection(button.dataset.id),
@@ -632,8 +667,8 @@ const commands = {
   'delete-collection': (button) => {
     const group = state().collections.find((item) => item.id === button.dataset.id);
     modal(
-      'Delete this collection?',
-      `<p>${attr(group.title)} will be removed from your library.</p>${form('delete-collection', `<input type="hidden" name="group" value="${attr(group.id)}">`, 'Delete collection', action('close', 'Cancel'))}`,
+      t('Delete this collection?'),
+      `<p>${attr(t('{name} will be removed from your library.', { name: group.title }))}</p>${form('delete-collection', `<input type="hidden" name="group" value="${attr(group.id)}">`, t('Delete collection'), action('close', t('Cancel')))}`,
     );
   },
   move: (button) => editOrder(button, true),
@@ -662,17 +697,17 @@ const forms = {
         if (data.top.length >= 10) throw new Error('Choose a position to replace.');
         data.top.push(id);
       }
-    }, 'Top 10 updated.'),
+    }, t('Top 10 updated.')),
   'top-remove': (form) =>
     apply((data) => {
       data.top = data.top.filter((id) => id !== form.get('fish'));
-    }, 'Removed from your Top 10.'),
+    }, t('Removed from your Top 10.')),
   note: (form) =>
     apply((data) => {
       const note = form.get('note').trim();
       if (!note) throw new Error('Write a note before saving.');
       data.notes[form.get('fish')] = note;
-    }, 'Note saved.'),
+    }, t('Note saved.')),
   collection: (form) => {
     const { id, attach } = collectionMode;
     const title = form.get('title').trim();
@@ -696,7 +731,7 @@ const forms = {
           });
         }
       },
-      id ? 'Collection updated.' : 'Collection created.',
+      id ? t('Collection updated.') : t('Collection created.'),
     );
   },
   'add-to-collection': (form) =>
@@ -706,15 +741,15 @@ const forms = {
       const id = form.get('fish');
       if (!group.items.includes(id)) group.items.push(id);
       group.cover ??= id;
-    }, 'Fish added to the collection.'),
+    }, t('Fish added to the collection.')),
   'delete-collection': (form) => {
     apply((data) => {
       data.collections = data.collections.filter((group) => group.id !== form.get('group'));
-    }, 'Collection deleted.');
+    }, t('Collection deleted.'));
     location.hash = '#/my-fishes';
   },
   import: () => {
-    apply(null, 'Library restored.', importDraft);
+    apply(null, t('Library restored.'), importDraft);
     importDraft = null;
   },
 };
@@ -722,9 +757,9 @@ const forms = {
 function showError(error) {
   const area = dialog.open && dialog.querySelector('.dialog-error');
   if (area) {
-    area.textContent = error.message;
+    area.textContent = t(error.message);
     area.hidden = false;
-  } else setStatus(error.message);
+  } else setStatus(t(error.message));
 }
 
 function events() {
@@ -795,11 +830,11 @@ function events() {
       if (file.size > 2 * 1024 * 1024) throw new Error('The backup file exceeds 2 MB.');
       importDraft = normalise(JSON.parse(await file.text()), new Set(byId.keys()));
       modal(
-        'Restore this backup?',
-        `<p>The backup will replace the favourites, ranking, collections and notes in this browser.</p>${form('import', '', 'Restore library', action('close', 'Cancel'))}`,
+        t('Restore this backup?'),
+        `<p>${t('The backup will replace the favourites, ranking, collections and notes in this browser.')}</p>${form('import', '', t('Restore library'), action('close', t('Cancel')))}`,
       );
     } catch (error) {
-      setStatus(error instanceof SyntaxError ? 'The file does not contain valid JSON.' : error.message);
+      setStatus(error instanceof SyntaxError ? t('The file does not contain valid JSON.') : t(error.message));
     }
   });
   main.addEventListener(
@@ -808,7 +843,7 @@ function events() {
       if (!event.target.matches('img.fish-image')) return;
       const fallback = document.createElement('div');
       fallback.className = 'image-missing';
-      fallback.textContent = 'Image could not be loaded';
+      fallback.textContent = t('Image could not be loaded');
       event.target.replaceWith(fallback);
     },
     true,
@@ -819,18 +854,21 @@ async function start() {
   try {
     const response = await fetch('data/catalog.json');
     if (!response.ok) throw new Error('Catalogue unavailable');
-    catalog = await response.json();
-    if (!Array.isArray(catalog) || !catalog.length) throw new Error('Catalogue empty');
-    byId = new Map(catalog.map((fish) => [fish.id, fish]));
+    sourceCatalog = await response.json();
+    if (!Array.isArray(sourceCatalog) || !sourceCatalog.length) throw new Error('Catalogue empty');
+    localizeCatalog();
     library = createLibrary(new Set(byId.keys()));
-    footer.innerHTML = `<div class="shell footer-inner"><div>${brand}<p class="micro">An independent field guide</p></div><p class="micro">${catalog.length} species · An appreciation of fish</p></div>`;
+    renderLocale();
     events();
     navigate();
     fetch('data/world.json')
       .then((response) => (response.ok ? response.json() : ''))
       .then((path) => {
         world = typeof path === 'string' ? path : '';
-        if (world && route.page === 'fish' && !dialog.open) renderPage();
+        if (world && route.page === 'fish') {
+          const fish = byId.get(route.id);
+          if (fish) main.querySelector('#observation-map').outerHTML = mapMarkup(fish);
+        }
       })
       .catch(() => {});
     setInterval(() => {
@@ -839,7 +877,7 @@ async function start() {
   } catch (error) {
     console.error(error);
     renderHeader();
-    main.innerHTML = `<div class="shell loading">${empty('The catalogue could not be opened.', 'Reload the page to try again.')}</div>`;
+    main.innerHTML = `<div class="shell loading">${empty(t('The catalogue could not be opened.'), t('Reload the page to try again.'))}</div>`;
   }
 }
 

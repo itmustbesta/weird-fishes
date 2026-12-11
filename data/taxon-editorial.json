@@ -2,7 +2,7 @@
   "001": {
     "sources": [
       {
-        "label": "Environmental Biology of Fishes ? field study of spawning",
+        "label": "Environmental Biology of Fishes — field study of spawning",
         "url": "https://link.springer.com/article/10.1007/s10641-022-01281-1"
       }
     ]
@@ -10,7 +10,7 @@
   "004": {
     "sources": [
       {
-        "label": "USGS ? colour and behaviour",
+        "label": "USGS — colour and behaviour",
         "url": "https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=2294"
       }
     ]
@@ -35,7 +35,7 @@
   "015": {
     "sources": [
       {
-        "label": "Smithsonian ? identification and distribution",
+        "label": "Smithsonian — identification and distribution",
         "url": "https://biogeodb.stri.si.edu/sftep/en/thefishes/species/776"
       }
     ]
