@@ -265,5 +265,14 @@ export const russian = {
   "Related species": "Родственные виды",
   "Shared characteristics": "Общие особенности",
   "Back to results": "К результатам поиска",
-  "Long dorsal fin": "Длинный спинной плавник"
+  "Long dorsal fin": "Длинный спинной плавник",
+  "upper end of typical adult length": "верхняя граница обычной длины взрослой особи",
+  "documented total length": "документированная полная длина",
+  "upper reported female maturity length": "верхняя граница опубликованного диапазона длины самок при созревании",
+  "Russian species account": "Описание вида на русском",
+  "documented standard length": "документированная длина без хвостового плавника",
+  "typical adult male length": "типичная длина взрослого самца",
+  "approximate total length": "приблизительная полная длина",
+  "reported average in large-bodied forms": "средняя длина для описанных крупных форм",
+  "maximum reported length": "максимальная указанная длина"
 };

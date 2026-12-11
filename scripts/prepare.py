@@ -120,7 +120,7 @@ def assemble(assets, reviewed):
             raise ValueError(f'{number}: duplicate GBIF taxon {taxon}')
         if taxon:
             taxon_ids.add(taxon)
-        sources = [{'label': 'FishBase — species summary', 'url': 'https://www.fishbase.se/summary/' + scientific.replace(' ', '-') + '.html'}, {'label': 'Species account and references', 'url': 'https://en.wikipedia.org/wiki/' + url.quote(article.replace(' ', '_'))}]
+        sources = [{'label': 'FishBase — species summary', 'url': 'https://www.fishbase.de/summary/' + scientific.replace(' ', '-') + '.html'}, {'label': 'Species account and references', 'url': 'https://en.wikipedia.org/wiki/' + url.quote(article.replace(' ', '_'))}]
         if taxon:
             sources.append({'label': 'GBIF — taxonomy and occurrences', 'url': f'https://www.gbif.org/species/{taxon}'})
         details = editorial_taxa.get(number, {})
@@ -135,15 +135,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--offline', action='store_true', help='Rebuild JSON from saved media metadata and research cache')
     parser.add_argument('--species', help='Refresh media for one catalogue number')
+    parser.add_argument('--from', dest='first', type=int, help='First catalogue number for a media batch')
+    parser.add_argument('--to', dest='last', type=int, help='Last catalogue number for a media batch')
     args = parser.parse_args()
+    if args.offline and (args.species or args.first is not None or args.last is not None):
+        parser.error('Media selection requires an online build')
+    if args.first is not None and args.last is not None and args.first > args.last:
+        parser.error('--from must be at most --to')
     registry = DATA / 'image-credits.json'
     assets = read_json(registry) if registry.exists() else {}
     taxonomy_file = DATA / 'taxonomy-observations.json'
     reviewed = read_json(taxonomy_file) if taxonomy_file.exists() else {}
     if not args.offline:
         media = read_json(DATA / 'photos.json')
-        if args.species:
-            media = {args.species: media[args.species]}
+        media = {
+            number: titles for number, titles in media.items()
+            if (not args.species or number == args.species)
+            and (args.first is None or int(number) >= args.first)
+            and (args.last is None or int(number) <= args.last)
+        }
+        if not media:
+            parser.error('No media match the requested catalogue numbers')
         illustrations = set(read_json(DATA / 'illustrations.json'))
         ASSETS.mkdir(parents=True, exist_ok=True)
         with cf.ThreadPoolExecutor(max_workers=4) as pool:

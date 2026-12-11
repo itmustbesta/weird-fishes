@@ -1,8 +1,8 @@
-import { colours, habitats, shapes, collections, paths } from './design.js?v=3.1';
+import { colours, habitats, shapes, collections, paths } from './design.js?v=3.2';
 import { createLibrary, normalise } from './library.js';
-import { language, number, setLanguage, t } from './i18n.js?v=3.1';
+import { language, number, setLanguage, t } from './i18n.js?v=3.2';
 
-import { morphology, palette, colourSimilarity, recommendations } from './visual.js?v=3.1';
+import { morphology, palette, colourSimilarity, recommendations } from './visual.js?v=3.2';
 
 const main = document.querySelector('#content');
 const header = document.querySelector('#header');
@@ -905,7 +905,7 @@ function events() {
 
 async function start() {
   try {
-    const response = await fetch('data/catalog.json?v=3.1');
+    const response = await fetch('data/catalog.json?v=3.2');
     if (!response.ok) throw new Error('Catalogue unavailable');
     sourceCatalog = await response.json();
     if (!Array.isArray(sourceCatalog) || !sourceCatalog.length) throw new Error('Catalogue empty');
