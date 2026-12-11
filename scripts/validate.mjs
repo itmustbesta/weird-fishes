@@ -2,11 +2,13 @@
 import assert from 'node:assert/strict';
 import { colours, habitats, collections, shapes } from '../design.js';
 import { normalise } from '../library.js';
+import { morphology, palette, colourSimilarity, recommendations } from '../visual.js';
 import { russian } from '../translations.js';
 
 const read = async (path) => readFile(new URL(`../${path}`, import.meta.url));
 const json = async (path) => JSON.parse((await read(path)).toString().replace(/^\uFEFF/, ''));
 const fish = await json('data/catalog.json');
+const primary = await json('data/primary-colours.json');
 const credits = await json('data/image-credits.json');
 const manifest = await json('data/photos.json');
 const ids = new Set(fish.map((item) => item.id));
@@ -16,6 +18,10 @@ const originals = new Set();
 const groups = new Set(collections.map((group) => group.id));
 const licences = /^(Public domain|CC0|CC BY(?:-SA)? [1-4]\.\d)$/i;
 const open = /creativecommons\.org\/(licenses\/by\/4\.0|publicdomain\/zero\/1\.0)/;
+const classifiedTraits = Object.values(morphology).flat();
+assert.deepEqual(classifiedTraits.sort(), Object.keys(shapes).sort(), 'Each trait has one group');
+assert(Object.keys(morphology).every((label) => russian[label]));
+assert(Object.keys(primary).every((id) => ids.has(id)), 'Primary colours refer to current species');
 assert.equal(ids.size, fish.length, 'Unique IDs');
 assert.equal(names.size, fish.length, 'Unique scientific names');
 assert(fish.length >= 30, 'At least the launch catalogue is present');
@@ -50,6 +56,14 @@ for (const item of fish) {
     item.colors.length && item.colors.every((key) => Object.hasOwn(colours, key)),
     `${id} uses known colours`,
   );
+  assert.deepEqual(item.primaryColors, primary[id] ?? []);
+  assert.equal(new Set(item.colors).size, item.colors.length);
+  assert.equal(new Set(item.primaryColors).size, item.primaryColors.length);
+  assert(item.primaryColors.every((colour) => item.colors.includes(colour)), id + ' has valid primary colours');
+  assert.equal(colourSimilarity(palette(item), palette(item)), 1);
+  const related = recommendations(item, fish);
+  assert(related.every(({ fish, reason }) => fish.id !== id && ids.has(fish.id) && russian[reason]));
+  assert.equal(new Set(related.map(({ fish }) => fish.id)).size, related.length);
   assert(
     item.traits.length && item.traits.every((key) => Object.hasOwn(shapes, key)),
     `${id} uses known traits`,
@@ -109,6 +123,10 @@ for (const item of fish) {
   }
 }
 for (const group of collections) {
+  if (group.order) {
+    const members = fish.filter((item) => item.collections.includes(group.id)).map((item) => item.id);
+    assert.deepEqual([...group.order].sort(), members.sort(), group.id + ' orders its members exactly once');
+  }
   for (const locale of ['ru', 'en']) {
     assert(group[locale].name && group[locale].description, `${group.id} has ${locale} copy`);
   }

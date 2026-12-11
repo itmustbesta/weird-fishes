@@ -1,8 +1,8 @@
 # weird fishes.
 
-Статический журнал о рыбах на русском и английском языках. В каталоге 30 интерактивных досье и семь редакционных подборок. На главной показана рыба дня, а поиск работает по русским, английским и научным названиям. Фильтры по среде, цвету и форме можно сочетать. В разделе «Мои рыбы» можно вести избранное, личный топ, коллекции и заметки.
+Статический журнал о рыбах на русском и английском языках. В каталоге 30 интерактивных досье и десять редакционных подборок. На главной показана рыба дня, а поиск работает по русским, английским и научным названиям. Фильтры по среде, цвету и форме можно сочетать. В разделе «Мои рыбы» можно вести избранное, личный топ, коллекции и заметки.
 
-[Открыть Weird Fishes на GitHub Pages](https://itmustbesta.github.io/weird-fishes/?v=2.1#/discover)
+[Открыть Weird Fishes на GitHub Pages](https://itmustbesta.github.io/weird-fishes/?v=3#/discover)
 
 ## Запуск
 
@@ -34,7 +34,7 @@ node scripts/validate.mjs
 
 GitHub Pages публикует папку `/(root)` ветки `main` в режиме **Deploy from a branch**. Изменения в `main` запускают обновление сайта. Файл `.nojekyll` позволяет GitHub Pages обслуживать статические файлы напрямую. [Инструкция GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
-Для другого статического хостинга разместите `index.html`, `styles.css`, `app.js`, `design.js`, `library.js`, `i18n.js`, `translations.js`, папку `assets/` и файлы `data/catalog.json`, `data/world.json` в общей папке публикации с сохранением путей. Прямые ссылки вроде `#/fish/001` работают в подпапках.
+Для другого статического хостинга разместите `index.html`, `styles.css`, `app.js`, `design.js`, `library.js`, `i18n.js`, `translations.js`, `visual.js`, папку `assets/` и файлы `data/catalog.json`, `data/world.json` в общей папке публикации с сохранением путей. Прямые ссылки вроде `#/fish/001` работают в подпапках.
 
 ## Codex Cloud
 

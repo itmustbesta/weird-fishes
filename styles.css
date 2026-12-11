@@ -1313,3 +1313,30 @@ dialog .dialog-actions {
     font-size: clamp(1.95rem, 8.6vw, 2.85rem);
   }
 }
+
+.morphology-group {
+  border: 0;
+  padding: 0;
+  margin: 0.9rem 0 0;
+  min-inline-size: 0;
+}
+.morphology-group legend {
+  margin-bottom: 0.25rem;
+}
+.primary-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block-start: 0.8rem;
+}
+.primary-filter input {
+  accent-color: var(--accent);
+}
+.profile-palette {
+  margin-block: 1rem;
+}
+.profile-palette h3,
+.profile-palette .text-link,
+.recommendation-reason {
+  margin-block-start: 0.7rem;
+}

@@ -24,6 +24,10 @@
       "orange",
       "green"
     ],
+    "primaryColors": [
+      "blue",
+      "orange"
+    ],
     "traits": [
       "Striped",
       "Unusual head shape"
@@ -261,6 +265,10 @@
       "black",
       "yellow"
     ],
+    "primaryColors": [
+      "blue",
+      "black"
+    ],
     "traits": [
       "Flattened"
     ],
@@ -271,7 +279,8 @@
       "Young fish shelter among coral branches."
     ],
     "collections": [
-      "living-art"
+      "living-art",
+      "danger-in-profile"
     ],
     "sources": [
       {
@@ -514,6 +523,10 @@
       "purple",
       "yellow"
     ],
+    "primaryColors": [
+      "purple",
+      "yellow"
+    ],
     "traits": [
       "Elongated"
     ],
@@ -683,6 +696,10 @@
       "blue",
       "yellow",
       "black",
+      "white"
+    ],
+    "primaryColors": [
+      "blue",
       "white"
     ],
     "traits": [
@@ -978,6 +995,9 @@
       "yellow",
       "white"
     ],
+    "primaryColors": [
+      "yellow"
+    ],
     "traits": [
       "Flattened",
       "Angular"
@@ -1099,6 +1119,10 @@
       "orange",
       "white",
       "black"
+    ],
+    "primaryColors": [
+      "orange",
+      "white"
     ],
     "traits": [
       "Rounded",
@@ -1329,6 +1353,9 @@
       "black",
       "brown"
     ],
+    "primaryColors": [
+      "yellow"
+    ],
     "traits": [
       "Angular",
       "Spotted"
@@ -1340,7 +1367,8 @@
       "Adults can be darker and less vivid than juveniles."
     ],
     "collections": [
-      "unconventional-bodies"
+      "unconventional-bodies",
+      "faces-of-the-reef"
     ],
     "sources": [
       {
@@ -1623,6 +1651,10 @@
       "brown",
       "green"
     ],
+    "primaryColors": [
+      "yellow",
+      "brown"
+    ],
     "traits": [
       "Elongated",
       "Unusual appendages"
@@ -1761,9 +1793,13 @@
       "yellow",
       "black"
     ],
+    "primaryColors": [
+      "blue"
+    ],
     "traits": [
       "Ribbon-like",
-      "Unusual appendages"
+      "Unusual appendages",
+      "Long dorsal fin"
     ],
     "headline": "A ribbon at the reef’s edge.",
     "description": "Most of the eel stays in a crevice. What shows is a narrow head, a constantly open mouth and trumpet-shaped nostrils.",
@@ -1772,7 +1808,8 @@
       "The tubular expansions at the snout are part of its nostrils."
     ],
     "collections": [
-      "unconventional-bodies"
+      "unconventional-bodies",
+      "faces-of-the-reef"
     ],
     "sources": [
       {
@@ -2016,6 +2053,10 @@
       "white",
       "brown"
     ],
+    "primaryColors": [
+      "brown",
+      "white"
+    ],
     "traits": [
       "Spiny",
       "Wing-like fins",
@@ -2030,7 +2071,8 @@
     ],
     "collections": [
       "unconventional-bodies",
-      "underwater-wings"
+      "underwater-wings",
+      "danger-in-profile"
     ],
     "sources": [
       {
@@ -2309,6 +2351,10 @@
       "white",
       "black"
     ],
+    "primaryColors": [
+      "brown",
+      "white"
+    ],
     "traits": [
       "Rounded",
       "Spiny",
@@ -2321,7 +2367,8 @@
       "Its fused tooth plates form a beak suited to crushing hard prey."
     ],
     "collections": [
-      "unconventional-bodies"
+      "unconventional-bodies",
+      "danger-in-profile"
     ],
     "sources": [
       {
@@ -2599,6 +2646,9 @@
       "brown",
       "blue",
       "white"
+    ],
+    "primaryColors": [
+      "brown"
     ],
     "traits": [
       "Wing-like fins",
@@ -2892,6 +2942,9 @@
       "clear",
       "brown"
     ],
+    "primaryColors": [
+      "brown"
+    ],
     "traits": [
       "Transparent",
       "Unusual head shape"
@@ -2903,7 +2956,8 @@
       "The transparent shield can collapse when specimens are brought up in nets."
     ],
     "collections": [
-      "alien-life"
+      "alien-life",
+      "inside-the-fish"
     ],
     "sources": [
       {
@@ -3024,6 +3078,9 @@
     "colors": [
       "black",
       "brown"
+    ],
+    "primaryColors": [
+      "black"
     ],
     "traits": [
       "Rounded",
@@ -3316,6 +3373,9 @@
       "brown",
       "white"
     ],
+    "primaryColors": [
+      "brown"
+    ],
     "traits": [
       "Flattened",
       "Unusual head shape"
@@ -3327,7 +3387,8 @@
       "It belongs to the anglerfish order and has a lure above the mouth."
     ],
     "collections": [
-      "alien-life"
+      "alien-life",
+      "faces-of-the-reef"
     ],
     "sources": [
       {
@@ -3430,6 +3491,9 @@
       "yellow",
       "red"
     ],
+    "primaryColors": [
+      "white"
+    ],
     "traits": [
       "Rounded",
       "Spotted",
@@ -3443,7 +3507,8 @@
     ],
     "collections": [
       "alien-life",
-      "hidden-in-plain-sight"
+      "hidden-in-plain-sight",
+      "faces-of-the-reef"
     ],
     "sources": [
       {
@@ -3616,6 +3681,9 @@
       "clear",
       "white"
     ],
+    "primaryColors": [
+      "clear"
+    ],
     "traits": [
       "Transparent",
       "Elongated"
@@ -3628,7 +3696,8 @@
     ],
     "collections": [
       "alien-life",
-      "beyond-the-ocean"
+      "beyond-the-ocean",
+      "inside-the-fish"
     ],
     "sources": [
       {
@@ -3709,6 +3778,10 @@
       "brown",
       "black",
       "white"
+    ],
+    "primaryColors": [
+      "brown",
+      "black"
     ],
     "traits": [
       "Elongated",
@@ -3832,6 +3905,9 @@
     "colors": [
       "gray",
       "white"
+    ],
+    "primaryColors": [
+      "gray"
     ],
     "traits": [
       "Spotted",
@@ -4122,6 +4198,9 @@
       "gray",
       "white",
       "brown"
+    ],
+    "primaryColors": [
+      "gray"
     ],
     "traits": [
       "Rounded",
@@ -4414,9 +4493,13 @@
       "red",
       "gray"
     ],
+    "primaryColors": [
+      "silver"
+    ],
     "traits": [
       "Ribbon-like",
-      "Unusual appendages"
+      "Unusual appendages",
+      "Long dorsal fin"
     ],
     "headline": "A silver line through the sea.",
     "description": "A red crest interrupts a narrow silver body that can stretch for metres.",
@@ -4704,6 +4787,9 @@
       "black",
       "white"
     ],
+    "primaryColors": [
+      "black"
+    ],
     "traits": [
       "Flattened",
       "Wing-like fins",
@@ -4904,6 +4990,9 @@
       "gray",
       "brown",
       "white"
+    ],
+    "primaryColors": [
+      "gray"
     ],
     "traits": [
       "Angular",
@@ -5195,6 +5284,9 @@
       "red",
       "green"
     ],
+    "primaryColors": [
+      "brown"
+    ],
     "traits": [
       "Elongated"
     ],
@@ -5443,6 +5535,10 @@
       "green",
       "orange"
     ],
+    "primaryColors": [
+      "blue",
+      "red"
+    ],
     "traits": [
       "Wing-like fins",
       "Elongated"
@@ -5567,6 +5663,9 @@
       "green",
       "red"
     ],
+    "primaryColors": [
+      "blue"
+    ],
     "traits": [
       "Rounded",
       "Flattened",
@@ -5689,6 +5788,10 @@
       "silver",
       "black",
       "white",
+      "yellow"
+    ],
+    "primaryColors": [
+      "silver",
       "yellow"
     ],
     "traits": [
@@ -5933,6 +6036,10 @@
       "blue",
       "red"
     ],
+    "primaryColors": [
+      "blue",
+      "red"
+    ],
     "traits": [
       "Elongated",
       "Striped"
@@ -6047,6 +6154,10 @@
       "green",
       "brown",
       "white"
+    ],
+    "primaryColors": [
+      "green",
+      "brown"
     ],
     "traits": [
       "Elongated",
@@ -6339,6 +6450,10 @@
       "brown",
       "yellow",
       "black"
+    ],
+    "primaryColors": [
+      "brown",
+      "yellow"
     ],
     "traits": [
       "Ribbon-like",

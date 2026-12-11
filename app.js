@@ -1,6 +1,8 @@
-import { colours, habitats, shapes, collections, paths } from './design.js?v=2.1';
+import { colours, habitats, shapes, collections, paths } from './design.js?v=3';
 import { createLibrary, normalise } from './library.js';
-import { language, number, setLanguage, t } from './i18n.js?v=2.1';
+import { language, number, setLanguage, t } from './i18n.js?v=3';
+
+import { morphology, palette, colourSimilarity, recommendations } from './visual.js?v=3';
 
 const main = document.querySelector('#content');
 const header = document.querySelector('#header');
@@ -65,6 +67,7 @@ let toastTimer;
 let importDraft;
 let collectionMode;
 let currentFeature;
+let catalogPosition;
 
 function state() {
   return library.value;
@@ -105,13 +108,13 @@ function favouriteLabel(fish, saved) {
   return t(saved ? 'Remove {name} from favourites' : 'Add {name} to favourites', { name: fish.name });
 }
 
-function card(fish) {
+function card(fish, reason = '') {
   const saved = state().favourites.includes(fish.id);
-  return `<article class="fish-card"><a href="${fishLink(fish.id)}"><div class="image-wrap">${image(fish)}</div><div class="card-copy"><p class="index">${ordinal(fish)}</p><h3>${attr(fish.name)}</h3>${scientific(fish)}</div></a>${iconAction('favourite', favouriteLabel(fish, saved), 'heart', `${dataAttrs(fish.id)} aria-pressed="${saved}"`)}</article>`;
+  return `<article class="fish-card"><a href="${fishLink(fish.id)}"><div class="image-wrap">${image(fish)}</div><div class="card-copy"><p class="index">${ordinal(fish)}</p><h3>${attr(fish.name)}</h3>${scientific(fish)}${reason ? `<p class="recommendation-reason micro">${t(reason)}</p>` : ''}</div></a>${iconAction('favourite', favouriteLabel(fish, saved), 'heart', `${dataAttrs(fish.id)} aria-pressed="${saved}"`)}</article>`;
 }
 
 function grid(fish) {
-  return `<div class="fish-grid">${fish.map(card).join('')}</div>`;
+  return `<div class="fish-grid">${fish.map((item) => card(item)).join('')}</div>`;
 }
 function collectionCard(group, type = 'editorial') {
   const entries =
@@ -123,11 +126,25 @@ function collectionCard(group, type = 'editorial') {
   return `<article class="collection-card"><a href="${type === 'editorial' ? collectionLink(group.id) : userLink(group.id)}"><div class="image-wrap">${cover ? image(cover) : `<div class="image-missing">${t('Choose a fish for the cover')}</div>`}</div><div class="collection-copy"><p class="index">${t('{count} species', { count: number(entries.length) })}</p><h3>${attr(type === 'editorial' ? group[language].name : group.title)}</h3>${description ? `<p>${attr(description)}</p>` : ''}</div></a></article>`;
 }
 
-function featured() {
+function editorialEntries(group) {
+  const members = catalog.filter((fish) => fish.collections.includes(group.id));
+  const order = new Map((group.order ?? []).map((id, index) => [id, index]));
+  return members.sort((a, b) => (order.get(a.id) ?? Infinity) - (order.get(b.id) ?? Infinity));
+}
+
+function dayIndex() {
   const today = new Date();
   const calendarDay = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
-  const index = Math.round((calendarDay - Date.UTC(2026, 11, 10)) / 86400000);
-  return catalog[((index % catalog.length) + catalog.length) % catalog.length];
+  return Math.round((calendarDay - Date.UTC(2026, 11, 10)) / 86400000);
+}
+
+function featured() {
+  return catalog.at(dayIndex() % catalog.length);
+}
+
+function editorialRotation() {
+  const offset = (Math.floor(dayIndex() / 7) % collections.length + collections.length) % collections.length;
+  return [...collections.slice(offset), ...collections.slice(0, offset)];
 }
 
 function discover() {
@@ -137,7 +154,7 @@ function discover() {
   return `<div class="shell"><section class="masthead" aria-label="Weird Fishes"><div><p class="eyebrow">${t('An independent field guide')}</p><p class="tagline">${t('An appreciation of fish.').replace(/ (\S+)$/, '&nbsp;$1')}</p></div><div class="masthead-aside"><span class="micro">${t('The field guide · Vol. 01')}</span><p>${t('A collection of remarkable fish for the aesthetically curious.')}</p></div></section>
   <section class="hero" aria-labelledby="featured-name"><div class="hero-copy"><div class="hero-meta"><span class="eyebrow">${t('Featured species')}</span><span class="index">${ordinal(fish)}</span></div><h1 id="featured-name"${fish.name.length > 18 ? ' class="long-name"' : ''}>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.headline)} ${attr(fish.description.split('. ')[0].replace(/\.$/, ''))}.</p><a class="button primary" href="${fishLink(fish.id)}">${t('View species')} ${icon('arrow')}</a></div><figure class="hero-figure"><a href="${fishLink(fish.id)}" aria-label="${attr(t('Open dossier: {name}', { name: fish.name }))}">${image(fish, 0, true)}</a><span class="hero-corner">${icon('diagonal')}</span>${photo ? `<figcaption>${photo.kind === 'Illustration' ? `${t('Illustration')} · ` : ''}${external(photo.source, photo.author)}</figcaption>` : ''}</figure></section>
   <div class="after-hero"><span class="micro">${t('{count} species in the field guide', { count: number(catalog.length) })}</span><button class="text-link" type="button" data-action="surprise">${icon('shuffle')} ${t('Surprise me')}</button></div>
-  <section class="section" id="editorial">${intro(t('Curated collections'), t('From the editors'), link('#/species', t('Browse all species')))}<div class="collection-grid">${collections.map((group) => collectionCard(group)).join('')}</div></section>
+  <section class="section" id="editorial">${intro(t('Curated collections'), t('From the editors'), link('#/species', t('Browse all species')))}<div class="collection-grid">${editorialRotation().map((group) => collectionCard(group)).join('')}</div></section>
   <section class="editorial-grid section" aria-label="${attr(t('Ways to explore'))}"><article class="editorial-card"><p class="eyebrow">${t('Fish Spectrum')}</p><h2>${t('Find your colour.')}</h2><div class="swatches" aria-hidden="true">${Object.values(
     colours,
   )
@@ -153,6 +170,8 @@ function readFilters(params) {
     q: params.get('q') ?? '',
     habitat: habitats.includes(params.get('habitat')) ? params.get('habitat') : '',
     sort: ['az', 'za', 'small', 'large'].includes(params.get('sort')) ? params.get('sort') : '',
+    paletteId: byId.has(params.get('palette')) ? params.get('palette') : '',
+    primary: params.get('primary') === '1',
     colour: new Set(params.getAll('colour').filter((key) => Object.hasOwn(colours, key))),
     shape: new Set(params.getAll('shape').filter((key) => Object.hasOwn(shapes, key))),
   };
@@ -163,6 +182,8 @@ function syncFilters() {
   const next = new URLSearchParams();
   if (route.params.get('view') === 'shape') next.set('view', 'shape');
   for (const key of ['q', 'habitat', 'sort']) if (filters[key]) next.set(key, filters[key]);
+  if (filters.paletteId) next.set('palette', filters.paletteId);
+  if (filters.primary) next.set('primary', '1');
   for (const key of ['colour', 'shape']) for (const value of filters[key]) next.append(key, value);
   history.replaceState(null, '', `#/${route.page}${next.size ? `?${next}` : ''}`);
   route.params = next;
@@ -181,6 +202,13 @@ function filterTokens(key, selected, type, fromProfile = false) {
 }
 
 function catalogPage(explore) {
+  const reference = byId.get(filters.paletteId);
+  const paletteFilter = reference
+    ? `<div class="actions result-count"><span>${attr(t('Palette similar to {name}', { name: reference.name }))}</span>${action('clear-palette', t('Clear palette'))}</div>`
+    : '';
+  const shapeGroups = Object.entries(morphology).map(([label, entries]) =>
+    `<fieldset class="morphology-group"><legend class="micro">${t(label)}</legend><div class="tokens">${filterTokens(entries, filters.shape, 'shape')}</div></fieldset>`
+  ).join('');
   return `<div class="shell">${explore ? pageHead(t('Explore'), t('Spectrum & morphology'), t('Follow a colour or a shape through the catalogue. Choose several to narrow your search.')) : pageHead(t('Species'), t('The catalogue'), t('Search the field guide by common or scientific name, habitat, colour and shape.'))}
   <section class="filter-panel" aria-label="${attr(t('Filter species'))}"><div class="filter-row">
   <label class="field grow">${t('Search species')}<input type="search" id="species-query" value="${attr(filters.q)}" placeholder="${attr(t('Name or scientific name'))}" autocomplete="off"></label>
@@ -195,15 +223,17 @@ function catalogPage(explore) {
     .map(([value, name]) => option(value, name, filters.sort))
     .join('')}</select></label>
   ${action('reset', t('Reset filters'))}</div>
-  <details class="filter-group" ${explore || filters.colour.size ? 'open' : ''}><summary>${t('Fish Spectrum · Colour')}</summary><div class="tokens">${filterTokens(Object.keys(colours), filters.colour, 'colour')}</div></details>
-  <details class="filter-group" ${explore || filters.shape.size ? 'open' : ''} ${route.params.get('view') === 'shape' ? 'id="morphology"' : ''}><summary>${t('Morphology · Shape')}</summary><div class="tokens">${filterTokens(Object.keys(shapes), filters.shape, 'shape')}</div></details></section><p id="result-count" class="result-count micro" aria-live="polite"></p><div id="results"></div></div>`;
+  <details class="filter-group" ${explore || filters.colour.size || filters.paletteId || filters.primary ? 'open' : ''}><summary>${t('Fish Spectrum · Colour')}</summary><div class="tokens">${filterTokens(Object.keys(colours), filters.colour, 'colour')}</div><label class="primary-filter"><input type="checkbox" id="primary-colours" ${filters.primary ? 'checked' : ''}> ${t('Primary colours only')}</label>${paletteFilter}</details>
+  <details class="filter-group" ${explore || filters.shape.size ? 'open' : ''} ${route.params.get('view') === 'shape' ? 'id="morphology"' : ''}><summary>${t('Morphology · Shape')}</summary>${shapeGroups}</details></section><p id="result-count" class="result-count micro" aria-live="polite"></p><div id="results"></div></div>`;
 }
 
 const normalizeSearch = (text) =>
   text.toLowerCase().normalize('NFC').replaceAll('ё', 'е').replace(/[-‐‑–]/g, ' ');
 
-function matchesText(fish, query) {
-  return normalizeSearch(query).trim().split(/\s+/).every((word) => fish.searchName.includes(word));
+const searchWords = (query) => normalizeSearch(query).trim().split(/\s+/);
+
+function matchesText(fish, words) {
+  return words.every((word) => fish.searchName.includes(word));
 }
 
 function localizeCatalog() {
@@ -218,12 +248,17 @@ function localizeCatalog() {
 function refreshResults() {
   const results = document.querySelector('#results');
   if (!results) return;
-  const matches = catalog.filter(
+  const reference = byId.get(filters.paletteId);
+  const referencePalette = reference && palette(reference);
+  const words = searchWords(filters.q);
+  const selectedColours = [...filters.colour];
+  const selectedShapes = [...filters.shape];
+  let matches = catalog.filter(
     (fish) =>
-      matchesText(fish, filters.q) &&
+      matchesText(fish, words) &&
       (!filters.habitat || fish.habitat === filters.habitat) &&
-      [...filters.colour].every((colour) => fish.colors.includes(colour)) &&
-      [...filters.shape].every((shape) => fish.traits.includes(shape)),
+      selectedColours.every((colour) => (filters.primary ? fish.primaryColors : fish.colors)?.includes(colour)) &&
+      selectedShapes.every((shape) => fish.traits.includes(shape)),
   );
   const sorters = {
     az: (a, b) => a.name.localeCompare(b.name, language),
@@ -231,7 +266,13 @@ function refreshResults() {
     small: (a, b) => a.size.cm - b.size.cm,
     large: (a, b) => b.size.cm - a.size.cm,
   };
-  if (filters.sort) matches.sort(sorters[filters.sort]);
+  if (reference) {
+    matches = matches.filter((fish) => fish !== reference)
+      .map((fish) => ({ fish, score: colourSimilarity(referencePalette, palette(fish)) }))
+      .filter(({ score }) => score >= 0.35)
+      .sort((a, b) => b.score - a.score || (sorters[filters.sort]?.(a.fish, b.fish) ?? 0))
+      .map(({ fish }) => fish);
+  } else if (filters.sort) matches.sort(sorters[filters.sort]);
   document.querySelector('#result-count').textContent = t('{count} of {total} species', { count: number(matches.length), total: number(catalog.length) });
   const more =
     matches.length > visibleResults
@@ -298,20 +339,13 @@ function sizeChart(fish) {
   return `<section class="panel"><h2>${t('Sense of scale')}</h2><div class="size-chart"><div><span>${attr(fish.name)} · ${number(fish.size.cm)} ${t('cm')}</span><i style="--size:${(fish.size.cm / max) * 100}%"></i></div><div><span>${t('Human reference height')} · ${number(human)} ${t('cm')}</span><i style="--size:${(human / max) * 100}%"></i></div></div><p class="muted">${attr(t('Fish measurement: {measure}.', { measure: t(fish.size.measure) }))}</p></section>`;
 }
 
-function similar(fish) {
-  const overlap = (left, right) => {
-    const shared = left.filter((value) => right.includes(value)).length;
-    return shared / (left.length + right.length - shared);
-  };
-  return catalog
-    .filter((other) => other !== fish)
-    .map((other) => ({
-      fish: other,
-      score: 2 * overlap(fish.colors, other.colors) + overlap(fish.traits, other.traits),
-    }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 4)
-    .map((entry) => entry.fish);
+function profilePalette(fish) {
+  const shades = (colours) => filterTokens(colours, [], 'colour', true);
+  const primary = fish.primaryColors ?? [];
+  const secondary = fish.colors.filter((colour) => !primary.includes(colour));
+  return `${primary.length ? `<h3 class="micro">${t('Primary colours')}</h3><div class="tokens">${shades(primary)}</div>` : ''}
+    ${secondary.length ? `<h3 class="micro">${t(primary.length ? 'Secondary colours' : 'Colours')}</h3><div class="tokens">${shades(secondary)}</div>` : ''}
+    ${link('#/explore?palette=' + fish.id, t('Find similar palettes'))}`;
 }
 
 function profile(fish) {
@@ -322,17 +356,17 @@ function profile(fish) {
     fish.images[index]
       ? `<button class="picture-button image-wrap" type="button" data-action="zoom" ${dataAttrs(fish.id, index)} aria-label="${attr(t('Enlarge image {index}: {name}', { name: fish.name, index: index + 1 }))}">${image(fish, index, priority)}${icon('zoom')}</button>`
       : `<div class="image-wrap">${image(fish)}</div>`;
-  return `<article class="shell profile">${link('#/species', t('All species'), 'back')}<div class="profile-hero"><div>${shot(0, true)}</div><header class="hero-copy"><p class="eyebrow">${t('Species dossier')} · ${ordinal(fish)}</p><h1>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.description)}</p><div class="actions">${action('favourite', `${icon('heart')} ${favorite ? t('Favourited') : t('Favourite')}`, `${dataAttrs(fish.id)} aria-pressed="${favorite}"`)}${action('top', position >= 0 ? t('Top 10 · #{position}', { position: position + 1 }) : t('Add to Top 10'), dataAttrs(fish.id))}${action('add-collection', t('Add to collection'), dataAttrs(fish.id))}${action('note', note ? t('Edit note') : t('Add note'), dataAttrs(fish.id))}</div></header></div>
+  return `<article class="shell profile">${link(catalogPosition?.hash ?? '#/species', t(catalogPosition ? 'Back to results' : 'All species'), 'back')}<div class="profile-hero"><div>${shot(0, true)}</div><header class="hero-copy"><p class="eyebrow">${t('Species dossier')} · ${ordinal(fish)}</p><h1>${attr(fish.name)}</h1>${scientific(fish)}<p class="hero-deck">${attr(fish.description)}</p><div class="actions">${action('favourite', `${icon('heart')} ${favorite ? t('Favourited') : t('Favourite')}`, `${dataAttrs(fish.id)} aria-pressed="${favorite}"`)}${action('top', position >= 0 ? t('Top 10 · #{position}', { position: position + 1 }) : t('Add to Top 10'), dataAttrs(fish.id))}${action('add-collection', t('Add to collection'), dataAttrs(fish.id))}${action('note', note ? t('Edit note') : t('Add note'), dataAttrs(fish.id))}</div></header></div>
   ${fish.images[0]?.kind === 'Illustration' ? `<p class="micro result-count">${t('Scientific illustration')}</p>` : ''}
   ${note ? `<div class="notice"><span class="micro">${t('Your note')}</span><p class="saved-note">${attr(note)}</p>${action('note', t('Edit note'), dataAttrs(fish.id))}</div>` : ''}
-  <div class="detail-grid section">${facts(fish)}<section class="panel"><h2>${t('Colour & form')}</h2><p class="muted">${t('Colour can vary with age, sex or breeding strain.')}</p><div class="tokens result-count">${filterTokens(fish.colors, [], 'colour', true)}</div><div class="tokens">${filterTokens(fish.traits, [], 'shape', true)}</div></section>${mapMarkup(fish)}${sizeChart(fish)}${taxonomy(fish)}</div>
+  <div class="detail-grid section">${facts(fish)}<section class="panel"><h2>${t('Colour & form')}</h2><p class="muted">${t('Colour can vary with age, sex or breeding strain.')}</p><div class="profile-palette">${profilePalette(fish)}</div><div class="tokens">${filterTokens(fish.traits, [], 'shape', true)}</div></section>${mapMarkup(fish)}${sizeChart(fish)}${taxonomy(fish)}</div>
   ${fish.images.length ? `<section class="section">${intro(t('Image gallery'), '')}<div class="gallery">${fish.images.map((_, index) => shot(index)).join('')}</div></section>` : ''}
-  <section class="section">${intro(t('Similar species'), t('Shared colours & shapes'))}${grid(similar(fish))}</section>
+  <section class="section">${intro(t('Similar species'), '')}<div class="fish-grid">${recommendations(fish, catalog).map(({ fish, reason }) => card(fish, reason)).join('')}</div></section>
   <section class="panel"><h2>${t('Sources & credits')}</h2><ul class="credit-list">${fish.sources.map((source) => `<li>${external(source.url, t(source.label))}</li>`).join('')}${fish.images.map((media) => `<li>${imageCredit(media)}</li>`).join('')}</ul></section></article>`;
 }
 
 function editorialPage(group) {
-  const fish = catalog.filter((item) => item.collections.includes(group.id));
+  const fish = editorialEntries(group);
   return `<div class="shell">${pageHead(attr(group[language].name), t('Curated collection'), attr(group[language].description))}${link('#/discover', t('Back to Discover'), 'back')}<p class="result-count micro">${t('{count} species', { count: number(fish.length) })}</p>${grid(fish)}</div>`;
 }
 
@@ -426,12 +460,14 @@ function navigate(focus = false) {
   const [page, id = ''] = path.split('/');
   route = { page: page || 'discover', id, params: new URLSearchParams(query) };
   filters = readFilters(route.params);
-  visibleResults = resultBatch;
+  const restore = catalogPosition?.hash === hash ? catalogPosition : null;
+  if (route.page !== 'fish') catalogPosition = null;
+  visibleResults = restore?.visibleResults ?? resultBatch;
   renderHeader();
   renderPage();
   if (focus) main.focus({ preventScroll: true });
-  window.scrollTo(0, 0);
-  if (route.page === 'explore' && route.params.get('view') === 'shape')
+  window.scrollTo(0, restore?.scroll ?? 0);
+  if (!restore && route.page === 'explore' && route.params.get('view') === 'shape')
     document.querySelector('#morphology')?.scrollIntoView({ block: 'center' });
 }
 
@@ -457,7 +493,8 @@ function searchModal() {
 
 function updateSearch() {
   const query = dialog.querySelector('#global-query').value;
-  const results = query.trim() ? catalog.filter((fish) => matchesText(fish, query)).slice(0, 7) : [];
+  const words = searchWords(query);
+  const results = query.trim() ? catalog.filter((fish) => matchesText(fish, words)).slice(0, 7) : [];
   dialog.querySelector('#search-preview').innerHTML = results.length
     ? results
         .map(
@@ -589,6 +626,12 @@ function exportBackup() {
 }
 
 const commands = {
+  'clear-palette': () => {
+    filters.paletteId = '';
+    syncFilters();
+    renderPage();
+    main.querySelector('#species-query')?.focus();
+  },
   language: (button) => {
     const next = button.dataset.language;
     if (next === language) return;
@@ -779,6 +822,10 @@ function events() {
         showError(error);
       }
     }
+    const dossier = event.target.closest('#results a[href^="#/fish/"]');
+    if (dossier && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      catalogPosition = { hash: location.hash, scroll: window.scrollY, visibleResults };
+    }
     if (dialog.open && event.target.closest('a[href^="#/"]')) dialog.close();
     if (event.target.closest('.skip')) {
       event.preventDefault();
@@ -803,6 +850,12 @@ function events() {
     refreshResults();
   });
   document.addEventListener('change', (event) => {
+    if (event.target.id === 'primary-colours') {
+      filters.primary = event.target.checked;
+      syncFilters();
+      refreshResults();
+      return;
+    }
     const key = { 'species-habitat': 'habitat', 'species-sort': 'sort' }[event.target.id];
     if (!key) return;
     filters[key] = event.target.value;
@@ -852,7 +905,7 @@ function events() {
 
 async function start() {
   try {
-    const response = await fetch('data/catalog.json?v=2.1');
+    const response = await fetch('data/catalog.json?v=3');
     if (!response.ok) throw new Error('Catalogue unavailable');
     sourceCatalog = await response.json();
     if (!Array.isArray(sourceCatalog) || !sourceCatalog.length) throw new Error('Catalogue empty');

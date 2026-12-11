@@ -129,16 +129,24 @@ def gather(row, refresh=False):
 def main():
     parser = argparse.ArgumentParser(description='Collect Commons candidates and openly licensed GBIF sightings.')
     parser.add_argument('--species', help='Collect data for one catalogue number')
+    parser.add_argument('--from', dest='first', type=int, help='First catalogue number in a batch')
+    parser.add_argument('--to', dest='last', type=int, help='Last catalogue number in a batch')
     parser.add_argument('--plan', action='store_true', help='Research unpublished candidates from the expansion plan')
     parser.add_argument('--refresh', action='store_true', help='Make fresh source requests even when candidates are cached')
     args = parser.parse_args()
     filename = 'expansion-plan.txt' if args.plan else 'review-input.txt'
     rows = (ROOT / 'data' / filename).read_text(encoding='utf-8-sig').splitlines()
     entries = [line.split('|', 1) for line in rows if line.strip()]
-    if args.species:
-        entries = [row for row in entries if row[0] == args.species]
-        if not entries:
-            parser.error(f'Catalogue number not found in data/{filename}.')
+    if args.first is not None and args.last is not None and args.first > args.last:
+        parser.error('--from must be at most --to')
+    entries = [
+        row for row in entries
+        if (not args.species or row[0] == args.species)
+        and (args.first is None or int(row[0]) >= args.first)
+        and (args.last is None or int(row[0]) <= args.last)
+    ]
+    if not entries:
+        parser.error(f'No matching catalogue numbers in data/{filename}.')
     with cf.ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(partial(gather, refresh=args.refresh), entries))
     incomplete = [

@@ -100,6 +100,7 @@ def assemble(assets, reviewed):
     if not rows.keys() == russian.keys() == taxa.keys() == assets.keys():
         raise ValueError('The two editorial files, taxon list and image credits must have the same IDs')
     editorial_taxa = read_json(DATA / 'taxon-editorial.json')
+    primary_colours = read_json(DATA / "primary-colours.json")
     catalog = []
     taxon_ids = set()
     for number in sorted(rows, key=int):
@@ -127,7 +128,7 @@ def assemble(assets, reviewed):
         aliases = [scientific] if shown_name != scientific else []
         sources.extend(details.get('sources', []))
         ru = dict(name=ru_name, geography=ru_geography, headline=ru_headline, description=ru_description, facts=ru_facts, depth=ru_depth or None)
-        catalog.append(dict(id=number, number=number, name=name, scientific=shown_name, aliases=aliases, taxonomy=taxonomy, habitat=habitat, geography=geography, size={'cm':float(cm), 'measure':measure}, depth=depth or None, colors=colours.split(','), traits=traits.split(','), headline=headline, description=description, facts=facts, collections=groups.split(',') if groups else [], sources=sources, observations=review.get('observations', []), images=assets[number], ru=ru))
+        catalog.append(dict(id=number, number=number, name=name, scientific=shown_name, aliases=aliases, taxonomy=taxonomy, habitat=habitat, geography=geography, size={'cm':float(cm), 'measure':measure}, depth=depth or None, colors=colours.split(','), primaryColors=primary_colours.get(number, []), traits=traits.split(','), headline=headline, description=description, facts=facts, collections=groups.split(',') if groups else [], sources=sources, observations=review.get('observations', []), images=assets[number], ru=ru))
     return catalog
 
 def main():

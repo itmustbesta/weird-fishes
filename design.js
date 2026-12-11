@@ -21,6 +21,7 @@ export const shapes = {
   Flattened: 'M4 23 25 6l28 17-29 16L4 23Zm48 0 14-9-3 10 3 9Z',
   'Ribbon-like': 'M3 17c15-17 25 20 41 10 8-5 12-7 21-4-10 0-15 17-26 13C26 32 15 13 3 22Z',
   Transparent: 'M4 22c12-12 30-12 48 0L65 11v22L52 22C37 31 16 32 4 22Zm16-1h30m-25 1 4 5m4-5 4 4',
+  'Long dorsal fin': 'M4 23C17 8 39 5 54 21l11-8v20l-11-8C34 35 17 36 4 23Zm9-8L28 5l19 8',
   Spiny: 'm4 24 11-9V8l7 6 4-9 6 8 8-6 3 10 11 5 10-10v21l-10-9c-9 11-36 13-50 0Z',
   'Wing-like fins': 'M4 22c11-6 25-8 46 0l12-10v20L50 22C36 32 18 30 4 22Zm12 1L41 4l-6 16m-17 5 23 15-6-12',
   'Unusual appendages':
@@ -84,6 +85,27 @@ export const collections = [
       description: 'Широкие плавники для плавного скольжения, охоты и предупреждения об опасности.',
     },
     cover: '022',
+  },
+  {
+    id: 'faces-of-the-reef',
+    en: { name: 'Faces of the Reef', description: 'Look past the reef’s colours to study nostrils, lips, lures and armour.' },
+    ru: { name: 'Лица рифа', description: 'Присмотритесь к ноздрям, губам, приманкам и панцирям, которые теряются за яркими красками рифа.' },
+    cover: '015',
+    order: ['015', '009', '007', '016'],
+  },
+  {
+    id: 'inside-the-fish',
+    en: { name: 'Almost Invisible', description: 'One fish reveals its eyes through a shield. Another reveals almost its entire body.' },
+    ru: { name: 'Почти невидимые', description: 'У одной рыбы сквозь прозрачный купол видны глаза. У другой можно рассмотреть почти всё тело.' },
+    cover: '013',
+    order: ['013', '017'],
+  },
+  {
+    id: 'danger-in-profile',
+    en: { name: 'A Warning in Profile', description: 'A blade at the tail, a fan of venomous spines and a body that inflates into armour.' },
+    ru: { name: 'Предупреждение в профиль', description: 'Лезвие у хвоста, веер ядовитых шипов и рыба, способная превратиться в колючий шар.' },
+    cover: '002',
+    order: ['002', '010', '011'],
   },
 ];
 
