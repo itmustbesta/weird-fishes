@@ -1,4 +1,4 @@
-import { russian } from './translations.js?v=3';
+import { russian } from './translations.js?v=3.1';
 
 const key = 'weird-fishes.language';
 

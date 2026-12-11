@@ -1,8 +1,8 @@
-import { colours, habitats, shapes, collections, paths } from './design.js?v=3';
+import { colours, habitats, shapes, collections, paths } from './design.js?v=3.1';
 import { createLibrary, normalise } from './library.js';
-import { language, number, setLanguage, t } from './i18n.js?v=3';
+import { language, number, setLanguage, t } from './i18n.js?v=3.1';
 
-import { morphology, palette, colourSimilarity, recommendations } from './visual.js?v=3';
+import { morphology, palette, colourSimilarity, recommendations } from './visual.js?v=3.1';
 
 const main = document.querySelector('#content');
 const header = document.querySelector('#header');
@@ -214,7 +214,7 @@ function catalogPage(explore) {
   <label class="field grow">${t('Search species')}<input type="search" id="species-query" value="${attr(filters.q)}" placeholder="${attr(t('Name or scientific name'))}" autocomplete="off"></label>
   <label class="field">${t('Habitat')}<select id="species-habitat" aria-label="${attr(t('Habitat'))}">${option('', t('All habitats'), filters.habitat)}${habitats.map((habitat) => option(habitat, t(habitat), filters.habitat)).join('')}</select></label>
   <label class="field">${t('Sort by')}<select id="species-sort" aria-label="${attr(t('Sort by'))}">${[
-    ['', t('Catalogue number')],
+    ['', t(reference ? 'Palette similarity' : 'Catalogue number')],
     ['az', t('Name A–Z')],
     ['za', t('Name Z–A')],
     ['small', t('Size (smallest first)')],
@@ -270,7 +270,7 @@ function refreshResults() {
     matches = matches.filter((fish) => fish !== reference)
       .map((fish) => ({ fish, score: colourSimilarity(referencePalette, palette(fish)) }))
       .filter(({ score }) => score >= 0.35)
-      .sort((a, b) => b.score - a.score || (sorters[filters.sort]?.(a.fish, b.fish) ?? 0))
+      .sort(filters.sort ? (a, b) => sorters[filters.sort](a.fish, b.fish) : (a, b) => b.score - a.score)
       .map(({ fish }) => fish);
   } else if (filters.sort) matches.sort(sorters[filters.sort]);
   document.querySelector('#result-count').textContent = t('{count} of {total} species', { count: number(matches.length), total: number(catalog.length) });
@@ -905,7 +905,7 @@ function events() {
 
 async function start() {
   try {
-    const response = await fetch('data/catalog.json?v=3');
+    const response = await fetch('data/catalog.json?v=3.1');
     if (!response.ok) throw new Error('Catalogue unavailable');
     sourceCatalog = await response.json();
     if (!Array.isArray(sourceCatalog) || !sourceCatalog.length) throw new Error('Catalogue empty');

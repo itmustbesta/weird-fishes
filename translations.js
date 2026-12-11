@@ -258,6 +258,7 @@ export const russian = {
   "Primary colours only": "Только основные цвета",
   "Palette similar to {name}": "Палитра вида «{name}»",
   "Clear palette": "Сбросить палитру",
+  "Palette similarity": "По сходству палитр",
   "Find similar palettes": "Найти похожие палитры",
   "Similar colours": "Похожая окраска",
   "Similar body shape": "Похожая форма тела",
