@@ -1,0 +1,51 @@
+{
+  "001": {
+    "sources": [
+      {
+        "label": "Environmental Biology of Fishes ? field study of spawning",
+        "url": "https://link.springer.com/article/10.1007/s10641-022-01281-1"
+      }
+    ]
+  },
+  "004": {
+    "sources": [
+      {
+        "label": "USGS ? colour and behaviour",
+        "url": "https://nas.er.usgs.gov/queries/factsheet.aspx?SpeciesID=2294"
+      }
+    ]
+  },
+  "007": {
+    "scientific": "Ostracion cubicum",
+    "sources": [
+      {
+        "label": "WoRMS — accepted scientific name",
+        "url": "https://www.marinespecies.org/aphia.php?id=403462&p=taxdetails"
+      }
+    ]
+  },
+  "013": {
+    "sources": [
+      {
+        "label": "MBARI — eyes and transparent shield",
+        "url": "https://www.mbari.org/animal/barreleye-fish/"
+      }
+    ]
+  },
+  "015": {
+    "sources": [
+      {
+        "label": "Smithsonian ? identification and distribution",
+        "url": "https://biogeodb.stri.si.edu/sftep/en/thefishes/species/776"
+      }
+    ]
+  },
+  "030": {
+    "sources": [
+      {
+        "label": "Naturalis — illustrated account",
+        "url": "https://repository.naturalis.nl/pub/419542"
+      }
+    ]
+  }
+}

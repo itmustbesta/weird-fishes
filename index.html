@@ -1,0 +1,28 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101d30" />
+    <meta
+      name="description"
+      content="An independent digital field guide for the aesthetically curious. Discover and collect the world's most extraordinary fish."
+    />
+    <title>Weird Fishes — An appreciation of fish</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header class="site-header" id="header"></header>
+    <main id="content" tabindex="-1">
+      <p class="shell loading" role="status">Opening the field guide…</p>
+    </main>
+    <footer class="site-footer" id="footer"></footer>
+    <dialog id="modal"></dialog>
+    <div id="status" class="toast" role="status" aria-live="polite"></div>
+    <input id="backup-file" type="file" accept="application/json,.json" hidden />
+    <noscript><p class="shell">Enable JavaScript to open the interactive field guide.</p></noscript>
+  </body>
+</html>

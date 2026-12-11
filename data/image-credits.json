@@ -1,0 +1,829 @@
+{
+  "001": [
+    {
+      "author": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Synchiropus_splendidus_2_Luc_Viatour.jpg",
+      "title": "File:Synchiropus splendidus 2 Luc Viatour.jpg",
+      "path": "assets/fish/001-1.webp",
+      "preview": "assets/fish/001-1-480.webp",
+      "width": 1280,
+      "height": 948,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Peces_mandar%C3%ADn_(Synchiropus_splendidus),_Anilao,_Filipinas,_2023-08-24,_DD_233.jpg",
+      "title": "File:Peces mandarín (Synchiropus splendidus), Anilao, Filipinas, 2023-08-24, DD 233.jpg",
+      "path": "assets/fish/001-2.webp",
+      "preview": "assets/fish/001-2-480.webp",
+      "width": 1100,
+      "height": 1100,
+      "previewWidth": 420,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pez_mandar%C3%ADn_(Synchiropus_splendidus),_Anilao,_Filipinas,_2023-08-24,_DD_236.jpg",
+      "title": "File:Pez mandarín (Synchiropus splendidus), Anilao, Filipinas, 2023-08-24, DD 236.jpg",
+      "path": "assets/fish/001-3.webp",
+      "preview": "assets/fish/001-3-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "002": [
+    {
+      "author": "Tewy",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_tang_(Paracanthurus_hepatus)_02.jpg",
+      "title": "File:Blue tang (Paracanthurus hepatus) 02.jpg",
+      "path": "assets/fish/002-1.webp",
+      "preview": "assets/fish/002-1-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Holger Krisp",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paracanthurus-hepatus-paletten-doktorfisch.jpg",
+      "title": "File:Paracanthurus-hepatus-paletten-doktorfisch.jpg",
+      "path": "assets/fish/002-2.webp",
+      "preview": "assets/fish/002-2-480.webp",
+      "width": 1280,
+      "height": 795,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "003": [
+    {
+      "author": "Brian Gratwicke",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gramma_loreto,_Fairy_Basslet.jpg",
+      "title": "File:Gramma loreto, Fairy Basslet.jpg",
+      "path": "assets/fish/003-1.webp",
+      "preview": "assets/fish/003-1-480.webp",
+      "width": 1280,
+      "height": 882,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gramma_loreto_01.jpg",
+      "title": "File:Gramma loreto 01.jpg",
+      "path": "assets/fish/003-2.webp",
+      "preview": "assets/fish/003-2-480.webp",
+      "width": 1280,
+      "height": 922,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "004": [
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pez_%C3%A1ngel_emperador_(Pomacanthus_imperator),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-14,_DD_47.jpg",
+      "title": "File:Pez ángel emperador (Pomacanthus imperator), islas Ad Dimaniyat, Omán, 2024-08-14, DD 47.jpg",
+      "path": "assets/fish/004-1.webp",
+      "preview": "assets/fish/004-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Albert Kok at Dutch Wikipedia ( Original text: albert kok )",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomocanthus_imperator.jpg",
+      "title": "File:Pomocanthus imperator.jpg",
+      "path": "assets/fish/004-2.webp",
+      "preview": "assets/fish/004-2-480.webp",
+      "width": 1280,
+      "height": 971,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "005": [
+    {
+      "author": "Luc Viatour",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Zebrasoma_flavescens_Luc_Viatour.jpg",
+      "title": "File:Zebrasoma flavescens Luc Viatour.jpg",
+      "path": "assets/fish/005-1.webp",
+      "preview": "assets/fish/005-1-480.webp",
+      "width": 1280,
+      "height": 890,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Cole Bryant",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Yellow_tang_and_coral.jpg",
+      "title": "File:Yellow tang and coral.jpg",
+      "path": "assets/fish/005-2.webp",
+      "preview": "assets/fish/005-2-480.webp",
+      "width": 1280,
+      "height": 852,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "006": [
+    {
+      "author": "Esquilo",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Clownfisk.jpg",
+      "title": "File:Clownfisk.jpg",
+      "path": "assets/fish/006-1.webp",
+      "preview": "assets/fish/006-1-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Pelagic",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Common_clownfish_(Amphiprion_ocellaris)_Sydney_Zoo_2023-03-08_A.jpg",
+      "title": "File:Common clownfish (Amphiprion ocellaris) Sydney Zoo 2023-03-08 A.jpg",
+      "path": "assets/fish/006-2.webp",
+      "preview": "assets/fish/006-2-480.webp",
+      "width": 1280,
+      "height": 918,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "007": [
+    {
+      "author": "Norbert Potensky",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kofferfisch_(Ostracion_cubicus)_02.jpg",
+      "title": "File:Kofferfisch (Ostracion cubicus) 02.jpg",
+      "path": "assets/fish/007-1.webp",
+      "preview": "assets/fish/007-1-480.webp",
+      "width": 1280,
+      "height": 924,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "J. Petersen",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Ostracion_cubicus.JPG",
+      "title": "File:Ostracion cubicus.JPG",
+      "path": "assets/fish/007-2-b1c09d50d1.webp",
+      "preview": "assets/fish/007-2-b1c09d50d1-480.webp",
+      "width": 1280,
+      "height": 916,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "008": [
+    {
+      "author": "Photo by and (C)2007 Derek Ramsey ( Ram-Man ); derivative edit by Papa Lima Whiskey",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Leafy_Seadragon_Phycodurus_eques_2500px_PLW_edit.jpg",
+      "title": "File:Leafy Seadragon Phycodurus eques 2500px PLW edit.jpg",
+      "path": "assets/fish/008-1.webp",
+      "preview": "assets/fish/008-1-480.webp",
+      "width": 1280,
+      "height": 659,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "James Rosindell",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Leafy_Seadragon_on_Kangaroo_Island.jpg",
+      "title": "File:Leafy Seadragon on Kangaroo Island.jpg",
+      "path": "assets/fish/008-2.webp",
+      "preview": "assets/fish/008-2-480.webp",
+      "width": 1280,
+      "height": 852,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "009": [
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anguila_list%C3%B3n_azul_(Rhinomuraena_quaesita),_Anilao,_Filipinas,_2023-08-23,_DD_60.jpg",
+      "title": "File:Anguila listón azul (Rhinomuraena quaesita), Anilao, Filipinas, 2023-08-23, DD 60.jpg",
+      "path": "assets/fish/009-1.webp",
+      "preview": "assets/fish/009-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Nick Hobgood",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rhinomuraena_quaesita_Ribbon_Eel_Fiji_by_Nick_Hobgood.jpg",
+      "title": "File:Rhinomuraena quaesita Ribbon Eel Fiji by Nick Hobgood.jpg",
+      "path": "assets/fish/009-2.webp",
+      "preview": "assets/fish/009-2-480.webp",
+      "width": 927,
+      "height": 1100,
+      "previewWidth": 354,
+      "kind": "Photograph"
+    }
+  ],
+  "010": [
+    {
+      "author": "Photo by Jens Petersen , Edited by User:Olegiwit (cloned in part of fins) and Fir0002 (removed spots and noise)",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Pterois_volitans_Manado-e_edit.jpg",
+      "title": "File:Pterois volitans Manado-e edit.jpg",
+      "path": "assets/fish/010-1.webp",
+      "preview": "assets/fish/010-1-480.webp",
+      "width": 1280,
+      "height": 927,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Photo by and (C)2007 Derek Ramsey ( Ram-Man )",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_Lionfish_Pterois_volitans_Left_Side_2460px.jpg",
+      "title": "File:Red Lionfish Pterois volitans Left Side 2460px.jpg",
+      "path": "assets/fish/010-2.webp",
+      "preview": "assets/fish/010-2-480.webp",
+      "width": 1280,
+      "height": 1041,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "011": [
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pez_erizo_de_espinas_largas_(Diodon_holocanthus),_islas_Ad_Dimaniyat,_Om%C3%A1n,_2024-08-13,_DD_48.jpg",
+      "title": "File:Pez erizo de espinas largas (Diodon holocanthus), islas Ad Dimaniyat, Omán, 2024-08-13, DD 48.jpg",
+      "path": "assets/fish/011-1.webp",
+      "preview": "assets/fish/011-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Brocken Inaglory",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Diodon_holocanthus_in_kona_2.jpg",
+      "title": "File:Diodon holocanthus in kona 2.jpg",
+      "path": "assets/fish/011-2.webp",
+      "preview": "assets/fish/011-2-480.webp",
+      "width": 1280,
+      "height": 874,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "012": [
+    {
+      "author": "Beckmannjan",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Flughahn.jpg",
+      "title": "File:Flughahn.jpg",
+      "path": "assets/fish/012-1.webp",
+      "preview": "assets/fish/012-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Perefreixa",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Xoriguer_20100903_menorca_pfreixa_01.jpg",
+      "title": "File:Xoriguer 20100903 menorca pfreixa 01.jpg",
+      "path": "assets/fish/012-2.webp",
+      "preview": "assets/fish/012-2-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "013": [
+    {
+      "author": "J. Hlidberg (Jon?), K. and E. Hjørne",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Macropinna_microstoma_illustration.png",
+      "title": "File:Macropinna microstoma illustration.png",
+      "path": "assets/fish/013-1.webp",
+      "preview": "assets/fish/013-1-480.webp",
+      "width": 558,
+      "height": 234,
+      "previewWidth": 480,
+      "kind": "Illustration"
+    }
+  ],
+  "014": [
+    {
+      "author": "Personnel of NOAA Ship DELAWARE II",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Melanocetus_johnsonii_by_NOAA.jpg",
+      "title": "File:Melanocetus johnsonii by NOAA.jpg",
+      "path": "assets/fish/014-1.webp",
+      "preview": "assets/fish/014-1-480.webp",
+      "width": 1280,
+      "height": 771,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "G. H. Ford",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:MelanocetusJohnsoniiFord.jpg",
+      "title": "File:MelanocetusJohnsoniiFord.jpg",
+      "path": "assets/fish/014-2.webp",
+      "preview": "assets/fish/014-2-480.webp",
+      "width": 1280,
+      "height": 985,
+      "previewWidth": 480,
+      "kind": "Illustration"
+    }
+  ],
+  "015": [
+    {
+      "author": "Rein Ketelaars",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red-lipped_Bat_fish.jpg",
+      "title": "File:Red-lipped Bat fish.jpg",
+      "path": "assets/fish/015-1.webp",
+      "preview": "assets/fish/015-1-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "ideonexus on Flickr",
+      "license": "CC BY-SA 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ogcocephalus_darwini_02_-_Galapagos.jpg",
+      "title": "File:Ogcocephalus darwini 02 - Galapagos.jpg",
+      "path": "assets/fish/015-2.webp",
+      "preview": "assets/fish/015-2-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "016": [
+    {
+      "author": "Diego Delso",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pez_sapo_payaso_(Antennarius_maculatus),_Anilao,_Filipinas,_2023-08-24,_DD_44.jpg",
+      "title": "File:Pez sapo payaso (Antennarius maculatus), Anilao, Filipinas, 2023-08-24, DD 44.jpg",
+      "path": "assets/fish/016-1.webp",
+      "preview": "assets/fish/016-1-480.webp",
+      "width": 1100,
+      "height": 1100,
+      "previewWidth": 420,
+      "kind": "Photograph"
+    },
+    {
+      "author": "iNaturalist.org (Dan Schofield) (Dan Schofield)",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Antennarius_maculatus_(Desjardins,_1840)_2283129219.jpg",
+      "title": "File:Antennarius maculatus (Desjardins, 1840) 2283129219.jpg",
+      "path": "assets/fish/016-2.webp",
+      "preview": "assets/fish/016-2-480.webp",
+      "width": 1280,
+      "height": 976,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "017": [
+    {
+      "author": "-serwacy01-",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kryptopterus_vitreolus.jpg",
+      "title": "File:Kryptopterus vitreolus.jpg",
+      "path": "assets/fish/017-1.webp",
+      "preview": "assets/fish/017-1-480.webp",
+      "width": 1280,
+      "height": 719,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Vassil",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Kryptopterus_vitreolus_(Cologne_Zoo)_2.jpg",
+      "title": "File:Kryptopterus vitreolus (Cologne Zoo) 2.jpg",
+      "path": "assets/fish/017-2.webp",
+      "preview": "assets/fish/017-2-480.webp",
+      "width": 1280,
+      "height": 813,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "018": [
+    {
+      "author": "Jutta234",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gnathonemus_petersii_-_Zoo_Frankfurt.jpg",
+      "title": "File:Gnathonemus petersii - Zoo Frankfurt.jpg",
+      "path": "assets/fish/018-1-262da7bf59.webp",
+      "preview": "assets/fish/018-1-262da7bf59-480.webp",
+      "width": 1132,
+      "height": 849,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "spinola",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Elefantenr%C3%BCsselfisch.jpg",
+      "title": "File:Elefantenrüsselfisch.jpg",
+      "path": "assets/fish/018-2-9e43f80c0e.webp",
+      "preview": "assets/fish/018-2-9e43f80c0e-480.webp",
+      "width": 800,
+      "height": 409,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "019": [
+    {
+      "author": "Arturo de Frias Marques",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Whale_Shark_AdF.jpg",
+      "title": "File:Whale Shark AdF.jpg",
+      "path": "assets/fish/019-1.webp",
+      "preview": "assets/fish/019-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Zac Wolf",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_whale_shark_at_Georgia_Aquarium.jpg",
+      "title": "File:Male whale shark at Georgia Aquarium.jpg",
+      "path": "assets/fish/019-2.webp",
+      "preview": "assets/fish/019-2-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "020": [
+    {
+      "author": "Nol Aders",
+      "license": "CC BY 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Mola-mola-Lisboa-20051020.jpg",
+      "title": "File:Mola-mola-Lisboa-20051020.jpg",
+      "path": "assets/fish/020-1-6e12ffdb0f.webp",
+      "preview": "assets/fish/020-1-6e12ffdb0f-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Per-Ola Norman",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunfish2.jpg",
+      "title": "File:Sunfish2.jpg",
+      "path": "assets/fish/020-2-fb93096de7.webp",
+      "preview": "assets/fish/020-2-fb93096de7-480.webp",
+      "width": 1280,
+      "height": 1044,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "021": [
+    {
+      "author": "Gary Dickson",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Regalecus_glesne_297924803.jpg",
+      "title": "File:Regalecus glesne 297924803.jpg",
+      "path": "assets/fish/021-1-d156ac04b5.webp",
+      "preview": "assets/fish/021-1-d156ac04b5-480.webp",
+      "width": 1280,
+      "height": 964,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Georges Cuvier",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cuvier-69-Gymn%C3%A8tre.jpg",
+      "title": "File:Cuvier-69-Gymnètre.jpg",
+      "path": "assets/fish/021-2-eb9ec61e14.webp",
+      "preview": "assets/fish/021-2-eb9ec61e14-480.webp",
+      "width": 1280,
+      "height": 888,
+      "previewWidth": 480,
+      "kind": "Illustration"
+    }
+  ],
+  "022": [
+    {
+      "author": "the manta ray had a family",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Eagle_Ray_Turks_and_Caicos_Dec_15_2006.JPG",
+      "title": "File:Eagle Ray Turks and Caicos Dec 15 2006.JPG",
+      "path": "assets/fish/022-1.webp",
+      "preview": "assets/fish/022-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Dan Schofield",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aetobatus_narinari_465716228.jpg",
+      "title": "File:Aetobatus narinari 465716228.jpg",
+      "path": "assets/fish/022-2.webp",
+      "preview": "assets/fish/022-2-480.webp",
+      "width": 1150,
+      "height": 862,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "023": [
+    {
+      "author": "Stevelaycock21",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_hammerhead_feeding,_Bimini.jpg",
+      "title": "File:Great hammerhead feeding, Bimini.jpg",
+      "path": "assets/fish/023-1.webp",
+      "preview": "assets/fish/023-1-480.webp",
+      "width": 1280,
+      "height": 853,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Jake Mohan from Minneapolis, USA",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Great_hammerhead_georgia.jpg",
+      "title": "File:Great hammerhead georgia.jpg",
+      "path": "assets/fish/023-2.webp",
+      "preview": "assets/fish/023-2-480.webp",
+      "width": 1280,
+      "height": 851,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "024": [
+    {
+      "author": "This illustration was made by Citron You must credit this : Citron / CC-BY-SA-3.0",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Arapaima_gigas_captivity.jpg",
+      "title": "File:Arapaima gigas captivity.jpg",
+      "path": "assets/fish/024-1.webp",
+      "preview": "assets/fish/024-1-480.webp",
+      "width": 1280,
+      "height": 842,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Ginkgo100",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Arapaima049.JPG",
+      "title": "File:Arapaima049.JPG",
+      "path": "assets/fish/024-2.webp",
+      "preview": "assets/fish/024-2-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "025": [
+    {
+      "author": "ivabalk https://pixabay.com/pt/users/ivabalk-782511/",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Male_Betta_-34245661920.jpg",
+      "title": "File:Male Betta -34245661920.jpg",
+      "path": "assets/fish/025-1.webp",
+      "preview": "assets/fish/025-1-480.webp",
+      "width": 1280,
+      "height": 833,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Daniella Vereeken",
+      "license": "CC BY 2.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:HM_Orange_M_Sarawut.jpg",
+      "title": "File:HM Orange M Sarawut.jpg",
+      "path": "assets/fish/025-2.webp",
+      "preview": "assets/fish/025-2-480.webp",
+      "width": 1280,
+      "height": 851,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "026": [
+    {
+      "author": "H. Zell",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Symphysodon_aequifasciatus_-_Karlsruhe_Zoo_03.jpg",
+      "title": "File:Symphysodon aequifasciatus - Karlsruhe Zoo 03.jpg",
+      "path": "assets/fish/026-1.webp",
+      "preview": "assets/fish/026-1-480.webp",
+      "width": 1280,
+      "height": 970,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Patrick Farrelly",
+      "license": "Public domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Discus.jpg",
+      "title": "File:Blue Discus.jpg",
+      "path": "assets/fish/026-2.webp",
+      "preview": "assets/fish/026-2-480.webp",
+      "width": 1280,
+      "height": 1070,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "027": [
+    {
+      "author": "Versions111",
+      "license": "CC BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_03.jpg",
+      "title": "File:Pterophyllum scalare 03.jpg",
+      "path": "assets/fish/027-1.webp",
+      "preview": "assets/fish/027-1-480.webp",
+      "width": 1071,
+      "height": 1100,
+      "previewWidth": 409,
+      "kind": "Photograph"
+    },
+    {
+      "author": "5snake5",
+      "license": "CC0",
+      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "source": "https://commons.wikimedia.org/wiki/File:Pterophyllum_scalare_couple_with_eggs.JPG",
+      "title": "File:Pterophyllum scalare couple with eggs.JPG",
+      "path": "assets/fish/027-2.webp",
+      "preview": "assets/fish/027-2-480.webp",
+      "width": 1280,
+      "height": 720,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "028": [
+    {
+      "author": "User:Lerdsuwa",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Cardinal_tetra.jpg",
+      "title": "File:Cardinal tetra.jpg",
+      "path": "assets/fish/028-1.webp",
+      "preview": "assets/fish/028-1-480.webp",
+      "width": 960,
+      "height": 576,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "CHUCAO",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cardinal_Paracheirodon_axelrodi_(3).jpg",
+      "title": "File:Cardinal Paracheirodon axelrodi (3).jpg",
+      "path": "assets/fish/028-2.webp",
+      "preview": "assets/fish/028-2-480.webp",
+      "width": 1280,
+      "height": 1010,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "029": [
+    {
+      "author": "Georg Mittenecker",
+      "license": "CC BY-SA 2.5",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Esox_Lucius.JPG",
+      "title": "File:Esox Lucius.JPG",
+      "path": "assets/fish/029-1.webp",
+      "preview": "assets/fish/029-1-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    },
+    {
+      "author": "Jik jik",
+      "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Esox_lucius_ZOO_1.jpg",
+      "title": "File:Esox lucius ZOO 1.jpg",
+      "path": "assets/fish/029-2.webp",
+      "preview": "assets/fish/029-2-480.webp",
+      "width": 1280,
+      "height": 960,
+      "previewWidth": 480,
+      "kind": "Photograph"
+    }
+  ],
+  "030": [
+    {
+      "author": "Published by Zoologische Mededelingen, at http://www.zoologischemededelingen.nl . Creative commons license published on main page.",
+      "license": "CC BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pangio_kuhlii_Bleeker.jpg",
+      "title": "File:Pangio kuhlii Bleeker.jpg",
+      "path": "assets/fish/030-1.webp",
+      "preview": "assets/fish/030-1-480.webp",
+      "width": 960,
+      "height": 231,
+      "previewWidth": 480,
+      "kind": "Illustration"
+    }
+  ]
+}

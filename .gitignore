@@ -1,0 +1,23 @@
+# Local catalogue research and Python environments
+/data/.candidate-*.json*
+/data/*.json.new
+__pycache__/
+*.py[cod]
+/.venv/
+/venv/
+
+# Browser diagnostics and personal exports
+/output/
+/.playwright-cli/
+weird-fishes-backup*.json
+weird-fishes-original*.json
+
+# Local credentials and operating-system metadata
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+Thumbs.db

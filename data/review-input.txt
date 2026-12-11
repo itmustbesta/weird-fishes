@@ -1,0 +1,30 @@
+001|Synchiropus splendidus|Synchiropus splendidus|Synchiropus splendidus 2 Luc Viatour.jpg
+002|Paracanthurus hepatus|Paracanthurus
+003|Gramma loreto|Royal gramma
+004|Pomacanthus imperator|Emperor angelfish
+005|Zebrasoma flavescens|Yellow tang
+006|Amphiprion ocellaris|Ocellaris clownfish
+007|Ostracion cubicus|Yellow boxfish
+008|Phycodurus eques|Leafy seadragon
+009|Rhinomuraena quaesita|Ribbon eel
+010|Pterois volitans|Red lionfish
+011|Diodon holocanthus|Longspine porcupinefish
+012|Dactylopterus volitans|Flying gurnard
+013|Macropinna microstoma|Barreleye
+014|Melanocetus johnsonii|Humpback anglerfish
+015|Ogcocephalus darwini|Red-lipped batfish
+016|Antennarius maculatus|Warty frogfish
+017|Kryptopterus vitreolus|Kryptopterus vitreolus
+018|Gnathonemus petersii|Peters's elephantnose fish
+019|Rhincodon typus|Whale shark
+020|Mola mola|Ocean sunfish
+021|Regalecus glesne|Giant oarfish
+022|Aetobatus narinari|Spotted eagle ray
+023|Sphyrna mokarran|Great hammerhead
+024|Arapaima gigas|Arapaima gigas
+025|Betta splendens|Siamese fighting fish
+026|Symphysodon aequifasciatus|Symphysodon aequifasciatus
+027|Pterophyllum scalare|Pterophyllum scalare
+028|Paracheirodon axelrodi|Cardinal tetra
+029|Esox lucius|Northern pike
+030|Pangio kuhlii|Kuhli loach

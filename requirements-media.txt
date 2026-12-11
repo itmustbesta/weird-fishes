@@ -1,0 +1,2 @@
+# Required only when fetching or processing image files.
+Pillow==13.0.0
